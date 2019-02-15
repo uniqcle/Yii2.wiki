@@ -18,7 +18,7 @@ composer global require "fxp/composer-asset-plugin:~1.3"   # Для устано
 ////////////////////////////////////
 composer create-project --prefer-dist yiisoft/yii2-app-basic mysite # Создать каталог mysite и заполнить его базовым шаблоном приложения
 php -S localhost:8000 -t mysite/web/                        #После того как composer закончит устанавливать, запускаем встроенный веб-сервер
-http://localhost:8000                                              # Сайт доступен по данному адресу
+http://localhost:8000                                       # Сайт доступен по данному адресу
 
 ///////////////////////////////////////////////
 # Работа с Advanced шаблоном (фронтен и бекенд)
