@@ -1,4 +1,4 @@
-### Предварительная проверка
+### Before Installing
 ```php
 # Проверяем установленные apache, myslq, php
 php - v                                                                     # Смотрим какая версия php
@@ -7,7 +7,7 @@ sudo apt-get install -y php7.0-gd, php7.0-intl, php7.0-xsl, php7.0-mbstring #У�
 sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
 
-### Установка YII2 
+### Installing YII2 
 ```php
 curl -sS http://getcomposer.org/installer | php            # Скачаем архив composer
 sudo mv composer.phar /usr/local/bin                       # Переместим в /usr/local/bin Для удобного вызова с командом строки
