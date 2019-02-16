@@ -27,7 +27,7 @@ http://localhost:8000                                       # Сайт дост�
 # Установка сайта mysite-advanced с продвинутым шаблоном
 composer create-profect --prefer-dist yiisoft/yii2-app-advanced mysite-advanced 
 
-# Далее переходим в папку с сайта и выполним инициализацию приложения командой init
+# Далее переходим в папку с сайта и выполним инициализацию приложения командой init. Спросит в каком режиме хотим работать
 cd mysite-advanced
 ./init
 
@@ -35,8 +35,22 @@ cd mysite-advanced
 mysql -u root -p
 create database mysite_advanced; 
 
+# Создаем нового пользователя БД, у кот. будет удаленный доступ. 
+mysql -uroot –p                                   #Заходим в БД под root
+CREATE USER 'yii2'@'localhost' IDENTIFIED BY '123456';
+
+CREATE USER 'yii2'@'%' IDENTIFIED BY '123456';    #Для удалённого доступа. Знак %
+#Даем права
+GRANT ALL ON *.* TO 'yii2'@'localhost';
+GRAnT ALL ON *.* TO 'yii2'@'%';
+
 # Для того, чтобы сайт работал с БД, необходимо отредактировать файл. Имя БД, пользователь, пароль
 cd common/config/main-local.php
 
 # Затем запускаем миграцию
+./yii migrate 
+
+# Сделаем доступным обе стороны веб приложения, запустив веб-сервер
+php -S localhost:8021 -t frontend/web 
+php -S localhost:8022 -t backend/web 
 ```
