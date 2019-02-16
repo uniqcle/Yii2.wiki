@@ -3,7 +3,8 @@
 # Проверяем установленные apache, myslq, php
 php - v                                                                     # Смотрим какая версия php
 sudo apt-cache search php7-*                                                # Смотрим какие пакеты входят в php
-sudo apt-get install -y php7.0-gd, php7.0-intl, php7.0-xsl, php7.0-mbstring #Устанавливаем необходимые пакеты
+#Устанавливаем необходимые пакеты
+sudo apt-get install -y php7.0-gd, php7.0-intl, php7.0-xsl, php7.0-mbstring, php7.0-mysql 
 sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
 
