@@ -6,7 +6,7 @@
          'allowedIPs' => ['*', '::1'],  # Включаем все IP
     ];
 ```
-####Подключаем WorkBench
+#### Подключаем WorkBench ####
 https://youtu.be/hdsAonACW0g?t=212 
 ```php
 # Создаем нового пользователя БД, у кот. будет удаленный доступ. 
@@ -18,4 +18,4 @@ CREATE USER 'yii2-remote'@'%' IDENTIFIED BY '123456';    #Для удалённ�
 GRANT ALL ON *.* TO 'yii2'@'localhost';
 GRAnT ALL ON *.* TO 'yii2-remote'@'%';
 ```
-SSH kye File для WorkBench
+SSH kye File для WorkBench C:\yii\vagrantup\puphpet\files\dot\ssh\id_rsa.pub
