@@ -44,6 +44,8 @@ cd common/config
 vim main-local.php     
 
 php yii migrate                                              # Запускаем скрипт миграции, находясь в папке с проектом 
+
+# Все! Проверяем yii2frontend.ru и yii2backend.ru
 ```
 
 
