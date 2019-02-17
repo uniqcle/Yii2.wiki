@@ -13,11 +13,14 @@ c:/yii/www      /var/www/project
 php-mbstring php-zip php-imagick 
 
 # Install Apache
-# Server Name
+# Server Name (для Fronted)
 yii2frontend.ru
 
 # Document Root (для Frontend)
 /var/www/project/fronted/web
+
+# Server Name (для Backend)
+yii2backend.ru
 
 # Document Root (для Backend)
 /var/www/project/backend/web
@@ -55,7 +58,7 @@ sudo service apache2 reload                                                 #М�
 ```
 
 ### Simple Install
-
+Можно на сам сервер
 ```php
 curl -sS http://getcomposer.org/installer | php            # Скачаем архив composer
 sudo mv composer.phar /usr/local/bin                       # Переместим в /usr/local/bin Для удобного вызова с командом строки
