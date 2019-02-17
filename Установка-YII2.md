@@ -9,7 +9,51 @@ sudo service apache2 reload                                                 #М�
 ```
 
 ### Installing YII2 
-[Установка ч/з Vagrant](https://www.youtube.com/watch?v=cJR4OZIHEc8)
+#### Установка от Виктора с puphpet для Vagrant
+Настройка Puphpet для Vagrant + сама установка на вирт. машину [>>>](https://www.youtube.com/watch?v=cJR4OZIHEc8)
+
+#### Некоторые Настройки Puphpet
+```php
+# SHARED FOLDERS
+# Folder Source   Folder Target
+c:/yii/www      /var/www/project
+
+# System Packages
+php-mbstring php-zip php-imagick 
+
+# Install Apache
+# Server Name
+yii2frontend.ru
+
+# Document Root (для Frontend)
+/var/www/project/fronted/web
+
+# Document Root (для Backend)
+/var/www/project/backend/web
+```
+
+#### Настройка Yii2
+
+```php
+composer global require "fxp/composer-asset-plugin:^1.3.1"   # Устанавливаем плагин. В последних версиях вроде можно не ставить
+
+cd /var/www/project                                          # Переходим в папку с проектом
+
+rm -rf *                                                     # Удаляем backend, frontend Они были созданы на время настройки проекта
+
+composer create-project --prefer-dist yiisoft/yii2-app-advanced . # Ставим в текущую папку
+
+php init                                                     # Запускаем инициализацию приложения
+
+# в main-local.php меняем доступы к БД
+cd common/config 
+vim main-local.php     
+
+php yii migrate                                              # Запускаем скрипт миграции, находясь в папке с проектом 
+```
+
+### Simple Install
+
 ```php
 curl -sS http://getcomposer.org/installer | php            # Скачаем архив composer
 sudo mv composer.phar /usr/local/bin                       # Переместим в /usr/local/bin Для удобного вызова с командом строки
