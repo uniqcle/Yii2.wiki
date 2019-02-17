@@ -1,12 +1,3 @@
-### Before Installing
-```php
-# Проверяем установленные apache, myslq, php
-php - v                                                                     # Смотрим какая версия php
-sudo apt-cache search php7-*                                                # Смотрим какие пакеты входят в php
-#Устанавливаем необходимые пакеты
-sudo apt-get install -y php7.0-gd, php7.0-intl, php7.0-xsl, php7.0-mbstring, php7.0-mysql 
-sudo service apache2 reload                                                 #Можно перезагрузить apache 
-```
 
 ### Installing YII2 
 #### Установка от Виктора с puphpet для Vagrant
@@ -50,6 +41,17 @@ cd common/config
 vim main-local.php     
 
 php yii migrate                                              # Запускаем скрипт миграции, находясь в папке с проектом 
+```
+
+
+### Before Installing
+```php
+# Проверяем установленные apache, myslq, php
+php - v                                                                     # Смотрим какая версия php
+sudo apt-cache search php7-*                                                # Смотрим какие пакеты входят в php
+#Устанавливаем необходимые пакеты
+sudo apt-get install -y php7.0-gd, php7.0-intl, php7.0-xsl, php7.0-mbstring, php7.0-mysql 
+sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
 
 ### Simple Install
