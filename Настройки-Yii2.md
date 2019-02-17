@@ -39,3 +39,15 @@ yii2-remote
 # Password 
 123456 
 ``` 
+
+#### Конфигурирование Apache ####
+файл .htaccess в frontend/web
+```php
+RewriteEngine on
+
+    # Если запрашиваемая в URL директория или файл существуют обращаемся к ним напрямую
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # Если нет - перенаправляем запрос на index.php
+    RewriteRule . index.php
+```
