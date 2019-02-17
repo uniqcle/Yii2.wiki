@@ -18,4 +18,24 @@ CREATE USER 'yii2-remote'@'%' IDENTIFIED BY '123456';    #Для удалённ�
 GRANT ALL ON *.* TO 'yii2'@'localhost';
 GRAnT ALL ON *.* TO 'yii2-remote'@'%';
 ```
-SSH kye File для WorkBench C:\yii\vagrantup\puphpet\files\dot\ssh\id_rsa.pub
+Настройки WorkBench
+```php
+# Connection Name  
+yii2  
+# Connection Method  
+Standard TCP/IP over SSH  
+# SSH Hostname
+127.0.0.1:2222  
+# SSH UserName 
+vagrant  
+# SSH Key File 
+C:\yii\vagrantup\puphpet\files\dot\ssh\id_rsa  
+# MySQL Hostname
+127.0.0.1  
+# MySQL Server Port
+3306 
+# Username 
+yii2-remote  
+# Password 
+123456 
+``` 
