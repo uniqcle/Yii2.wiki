@@ -9,6 +9,7 @@ sudo service apache2 reload                                                 #М�
 ```
 
 ### Installing YII2 
+[Установка ч/з Vagrant](https://www.youtube.com/watch?v=cJR4OZIHEc8)
 ```php
 curl -sS http://getcomposer.org/installer | php            # Скачаем архив composer
 sudo mv composer.phar /usr/local/bin                       # Переместим в /usr/local/bin Для удобного вызова с командом строки
