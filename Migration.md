@@ -1,15 +1,9 @@
-#### Создание миграций ####
+### Создание миграций ###
 Для создания файла миграции в папке с проектом создаем миграцию 
 ```php
 php yii migrate/create create_table_subscribers 
 ```
 где ``` create_table_subscribers ``` название самой миграции, что будет делать, т.е создавать таблицу подписчиков. 
-
-#### Генерация миграция ####
-```php
-php yii migrate/create create_subscribers_table
-```
-где ```create_<name_table>_table``` команда с названием таблицы
 
 #### Пример файла миграции ####
 ```php
@@ -36,6 +30,14 @@ class m190223_130854_create_table_subscribers extends Migration
 ```php yii migrate/up 1``` запуск по одной миграции (предпочтительнее), чем
 
 ```php yii migrate/up ``` запуск всех миграции. Поскольку возникает меньше ошибок.
+
+### Альтернативный способ создания миграций ###
+
+#### Генерация миграция ####
+```php
+php yii migrate/create create_subscribers_table
+```
+где ```create_<name_table>_table``` команда с названием таблицы
 
 ### Документация
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
