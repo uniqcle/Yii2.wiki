@@ -32,5 +32,9 @@ class m190223_130854_create_table_subscribers extends Migration
 
 ```
 
+#### Запуск миграции #### 
+```php yii migrate/up 1``` запуск по одной миграции (предпочтительнее), чем
+```php yii migrate/up ``` запуск всех миграции. Поскольку возникает меньше ошибок.
+
 ### Документация
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
