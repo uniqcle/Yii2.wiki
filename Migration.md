@@ -9,7 +9,7 @@ php yii migrate/create create_table_subscribers
 ```php
 php yii migrate/create create_subscribers_table
 ```
-где create_<name_table>_table
+где ```create_<name_table>_table``` команда с названием таблицы
 
 ### Документация
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
