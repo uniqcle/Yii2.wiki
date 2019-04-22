@@ -62,6 +62,7 @@ sudo apt-get install php7.2-xml
 sudo apt-get install php7.2-mbstring
 sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
+* [Настройки NGINX и APACHE](https://github.com/yiisoft/yii2-app-advanced/blob/master/docs/guide/start-installation.md#preparing-application)
 
 ### Simple Install
 Можно на сам сервер
