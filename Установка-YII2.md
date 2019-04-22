@@ -58,8 +58,8 @@ sudo apt-cache search php7-*                                                # С
 sudo apt-get install -y php7.0-gd 
 sudo apt-get install php7.0-intl
 sudo apt-get install php7.0-xsl
-sudo apt-get install php7.0-xml
-sudo apt-get install php7.0-mbstring
+sudo apt-get install php7.2-xml
+sudo apt-get install php7.2-mbstring
 sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
 
