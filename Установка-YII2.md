@@ -82,7 +82,7 @@ http://localhost:8000                                       # Сайт дост�
 # Работа с Advanced шаблоном (фронтен и бекенд)
 ///////////////////////////////////////////////
 # Установка сайта mysite-advanced с продвинутым шаблоном
-composer create-profect --prefer-dist yiisoft/yii2-app-advanced mysite-advanced 
+composer create-project --prefer-dist yiisoft/yii2-app-advanced project 
 
 # Далее переходим в папку с сайта и выполним инициализацию приложения командой init. Спросит в каком режиме хотим работать
 cd mysite-advanced
