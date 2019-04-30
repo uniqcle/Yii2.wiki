@@ -5,4 +5,5 @@
 * [Миграции](https://github.com/uniqcle/Yii2/wiki/Migration)
 * [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
 * [Video](https://github.com/uniqcle/Yii2/wiki/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE)
+* [Extentions](https://github.com/uniqcle/Yii2/wiki/Extentions)
 * [Errors](https://github.com/uniqcle/Yii2/wiki/Errors)
