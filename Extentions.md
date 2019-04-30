@@ -1,0 +1,1 @@
+* [Yii2 Highcharts Widget](https://github.com/miloschuman/yii2-highcharts)
