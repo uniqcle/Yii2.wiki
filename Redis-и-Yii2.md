@@ -70,36 +70,6 @@ dir /var/lib/redis
 
 ``` sudo nano /etc/systemd/system/redis.service ```
 
--- где мы начнём описания особенностей функционирования редис-а секцией [Unit], в которой укажем, что необходимо наличие работы "с сетью" перед тем, как появится смысл запускать наш процесс:
-```
-[Unit]
-Description=Redis In-Memory Data Store
-After=network.target
-```
-В секции [Service] нам необходимо описать поведение службы. Из соображений безопасности мы не будем запускать наш сервис из-под root. Создадим отдельных пользователя и группу, которых для ясности назовём "redis". Пользователей и группу создадим чуть позже, а пока продолжим заполнять секцию
-
-Чтобы сервис (служба) стартовал, нам достаточно запустить бинарник редиса, но который указывают настройки.
-А чтобы остановить редис, мы можем использовать команду:
-
-``` shutdown ```
-
-которая может быть выполнена бинарником redis-cli.
-
-Также так как мы хотим, чтобы редис по возможности поднимался после падений, то выставим опцию Restart в "always" после чего наш файл ``` /etc/systemd/system/redis.service ``` будет выглядеть так:
-
-```
-[Unit]
-Description=Redis In-Memory Data Store
-After=network.target
- 
-[Service]
-User=redis
-Group=redis
-ExecStart=/usr/local/bin/redis-server /etc/redis/redis.conf
-ExecStop=/usr/local/bin/redis-cli shutdown
-Restart=always
-```
-Ну и наконец в секции [Install] , мы можем определить the цель для systemd (systemd target) которая позволит загрузить нашу службу при старте системы (автозагрузка) -- т.е. теперь наш файл (/etc/systemd/system/redis.service) выглядит так:
 ```
 [Unit]
 Description=Redis In-Memory Data Store
