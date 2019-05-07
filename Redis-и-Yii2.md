@@ -85,3 +85,4 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+#### Создаём пользователя, группу и директории для процесса (службы) Redis ####
