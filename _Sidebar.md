@@ -4,6 +4,7 @@
 * [Настройки Yii2](https://github.com/uniqcle/Yii2/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-Yii2)
 * [Миграции](https://github.com/uniqcle/Yii2/wiki/Migration)
 * [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
+* [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
 * [Video](https://github.com/uniqcle/Yii2/wiki/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE)
 * [Extentions](https://github.com/uniqcle/Yii2/wiki/Extentions)
 * [Errors](https://github.com/uniqcle/Yii2/wiki/Errors)
