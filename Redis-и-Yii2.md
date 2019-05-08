@@ -100,6 +100,7 @@ sudo systemctl start redis   # Запускаем службу редиса че
 sudo systemctl restart redis 
 sudo systemctl stop redis
 sudo systemctl status redis  # Убеждаемся, что сервер запустился без ошибок командой
+sudo systemctl enable redis  # Добавляем Redis в автозагрузку
 ```
 #### Тестируем подключение к серверу и его работу #### 
 ```php 
