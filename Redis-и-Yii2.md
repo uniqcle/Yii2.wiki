@@ -108,3 +108,12 @@ ping         # Проверка. Должен быть ответ PONG
 info         # Вся информация
 info memory  # Информация по памяти
 ``` 
+#### Команды ####
+```php
+set test 100 # Установка значения
+get test     # Получение значения
+set testing "working"
+get testing
+del testing  # Удаление значения
+FLUSHALL     # Полная очистка кэша
+```
