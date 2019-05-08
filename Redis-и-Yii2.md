@@ -86,3 +86,25 @@ Restart=always
 WantedBy=multi-user.target
 ```
 #### Создаём пользователя, группу и директории для процесса (службы) Redis ####
+```php
+sudo adduser --system --group --no-create-home redis  # Создаём одноимённых пользователя и группу с именем redis
+sudo mkdir /var/lib/redis             # Далее создадим директорию /var/lib/redis командой
+sudo chown redis:redis /var/lib/redis # Далее дадим юзеру и группе redis права владельцев данной директории
+sudo chmod 770 /var/lib/redis         # Выставим права так, чтобы обычные пользователи не имели доступа к этой директории
+```
+
+#### Запускаем и проверяем работоспособность ####
+#### Запускаем Redis Service (службу) #### 
+```php
+sudo systemctl start redis   # Запускаем службу редиса через systemd командой
+sudo systemctl restart redis 
+sudo systemctl stop redis
+sudo systemctl status redis  # Убеждаемся, что сервер запустился без ошибок командой
+```
+#### Тестируем подключение к серверу и его работу #### 
+```php 
+redis-cli    # Чтобы убедиться, что с сервисом всё ок, запустим программу-клиент
+ping         # Проверка. Должен быть ответ PONG
+info         # Вся информация
+info memory  # Информация по памяти
+``` 
