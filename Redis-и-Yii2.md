@@ -117,3 +117,23 @@ get testing
 del testing  # Удаление значения
 FLUSHALL     # Полная очистка кэша
 ```
+#### Redis и Yii2 ####
+Вставить конфиг в ``` common/config/main-local.php ```
+```php
+ 'cache' => [
+            'class' => 'yii\redis\Cache',
+        ],
+        'redis' => [
+            'class' => 'yii\redis\Connection',
+            'hostname' => 'localhost',
+            'port' => 6379,
+            'database' => 0,
+        ],
+```
+
+Установка библиотеки Redis для yii2:
+
+``` composer require --prefer-dist yiisoft/yii2-redis ```
+
+Если композер попросит токен, перейти по этой ссылке и на гитхабе сгенерировать его и вставить в консоль
+``` https://github.com/settings/tokens/new?scopes=repo&description=Composer ```
