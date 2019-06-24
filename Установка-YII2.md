@@ -33,36 +33,9 @@ php yii migrate                                              # Запускае�
 # Все! Проверяем yii2frontend.ru и yii2backend.ru
 ```
 
+# Создаем БД (если еще не создана)
 
-
-* [Настройки APACHE](http://deepark.ru/post_17_%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0+%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE+%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D0%B0+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F+YII2.html)
-
-* [Настройки NGINX](https://github.com/uniqcle/Yii2/wiki/Nginnx-config-for-Yii-2-Advanced-App-Template-(subdomains))
-
-### Simple Install
-Можно на сам сервер
-```php
-curl -sS http://getcomposer.org/installer | php            # Скачаем архив composer
-sudo mv composer.phar /usr/local/bin                       # Переместим в /usr/local/bin Для удобного вызова с командом строки
-composer global require "fxp/composer-asset-plugin:~1.3"   # Для установки yii2 понадобится плагин 
-
-////////////////////////////////////
-# Установка Базового шаблона (фронт) 
-////////////////////////////////////
-composer create-project --prefer-dist yiisoft/yii2-app-basic mysite # Создать каталог mysite и заполнить его базовым шаблоном приложения
-php -S localhost:8000 -t mysite/web/                        #После того как composer закончит устанавливать, запускаем встроенный веб-сервер
-http://localhost:8000                                       # Сайт доступен по данному адресу
-
-///////////////////////////////////////////////
-# Работа с Advanced шаблоном (фронтен и бекенд)
-///////////////////////////////////////////////
-# Установка сайта mysite-advanced с продвинутым шаблоном
-composer create-project --prefer-dist yiisoft/yii2-app-advanced project 
-
-# Далее переходим в папку с сайта и выполним инициализацию приложения командой init. Спросит в каком режиме хотим работать
-cd mysite-advanced
-./init
-
+```php 
 # Создадим БД для расширенного шаблона
 mysql -u root -p
 create database mysite_advanced; 
@@ -78,11 +51,4 @@ GRAnT ALL ON *.* TO 'yii2'@'%';
 
 # Для того, чтобы сайт работал с БД, необходимо отредактировать файл. Имя БД, пользователь, пароль
 cd common/config/main-local.php
-
-# Затем запускаем миграцию
-./yii migrate 
-
-# Сделаем доступным обе стороны веб приложения, запустив веб-сервер. Перейдя в папку приложения и открыв 2 терминала
-php -S localhost:8021 -t frontend/web 
-php -S localhost:8022 -t backend/web 
 ```
