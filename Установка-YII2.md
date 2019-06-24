@@ -45,7 +45,7 @@ yii               # Имя машины, отображаемое в VirtualBox
 ##### Install Nginx
 ```Снимаем галочку```
 
-##### Install Apache
+#### Install Apache
 
 ##### Для Frontend
 ```php
@@ -65,15 +65,21 @@ yii2frontend.com
 # Path
 /var/www/project/frontend/web
 ```
-###### для Backend
+
+##### для Backend
 ```php
 # VIRTUAL HOSTS
-# VHOST1
+# VHOST2
 # Server Name  
 yii2backend.com
 
 # Document Root (для Backend)
-/var/www/project/yii2backend.com
+/var/www/project/backend/web
+
+# VIRTUAL HOST DIRECTORY/LOCATION/FILES DIRECTIVES
+# PHP_HTML
+# Path
+/var/www/project/backend/web
 ```
 
 #### Настройка Yii2
