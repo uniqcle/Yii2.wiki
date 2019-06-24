@@ -12,29 +12,7 @@ sudo apt-get install php7.2-mbstring
 sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
 
-### Installing YII2 
-```php
-composer global require "fxp/composer-asset-plugin:^1.3.1"   # Устанавливаем плагин. В последних версиях вроде можно не ставить
-
-cd /var/www/project                                          # Переходим в папку с проектом
-
-rm -rf *                                                     # Удаляем backend, frontend Они были созданы на время настройки проекта
-
-composer create-project --prefer-dist yiisoft/yii2-app-advanced . # Ставим в текущую папку
-
-php init                                                     # Запускаем инициализацию приложения
-
-# в main-local.php меняем доступы к БД
-cd common/config 
-vim main-local.php     
-
-php yii migrate                                              # Запускаем скрипт миграции, находясь в папке с проектом 
-
-# Все! Проверяем yii2frontend.ru и yii2backend.ru
-```
-
 # Создаем БД (если еще не создана)
-
 ```php 
 # Создадим БД для расширенного шаблона
 mysql -u root -p
@@ -52,3 +30,19 @@ GRAnT ALL ON *.* TO 'yii2'@'%';
 # Для того, чтобы сайт работал с БД, необходимо отредактировать файл. Имя БД, пользователь, пароль
 cd common/config/main-local.php
 ```
+
+### Installing YII2 
+```php
+composer global require "fxp/composer-asset-plugin:^1.3.1"   # Устанавливаем плагин. В последних версиях вроде можно не ставить
+cd /var/www/project                                          # Переходим в папку с проектом
+rm -rf *                                                     # Удаляем backend, frontend Они были созданы на время настройки проекта
+composer create-project --prefer-dist yiisoft/yii2-app-advanced . # Ставим в текущую папку
+php init                                                     # Запускаем инициализацию приложения
+# в main-local.php меняем доступы к БД
+cd common/config 
+vim main-local.php     
+php yii migrate                                              # Запускаем скрипт миграции, находясь в папке с проектом 
+
+# Все! Проверяем yii2frontend.com и yii2backend.com
+```
+
