@@ -46,18 +46,34 @@ yii               # Имя машины, отображаемое в VirtualBox
 ```Снимаем галочку```
 
 ##### Install Apache
+
+##### Для Frontend
 ```php
+# VIRTUAL HOSTS
+# VHOST1
 # Server Name (для Fronted)
-yii2frontend.ru
+yii2frontend.com
+
+# Server Aliases
+можно не ставить
 
 # Document Root (для Frontend)
-/var/www/project/fronted/web
+/var/www/project/frontend/web   # такой путь обусловлен структурой самого фреймворка
 
-# Server Name (для Backend)
-yii2backend.ru
+# VIRTUAL HOST DIRECTORY/LOCATION/FILES DIRECTIVES
+# PHP_HTML
+# Path
+/var/www/project/frontend/web
+```
+###### для Backend
+```php
+# VIRTUAL HOSTS
+# VHOST1
+# Server Name  
+yii2backend.com
 
 # Document Root (для Backend)
-/var/www/project/backend/web
+/var/www/project/yii2backend.com
 ```
 
 #### Настройка Yii2
