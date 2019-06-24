@@ -13,12 +13,13 @@ yii               # Имя машины, отображаемое в VirtualBox
 # Memory
 2048              # Добавляем память в мб
 ```
+ 
 # FORWARDED PORTS
-Оставляем по-умолчанию
+```Оставляем по-умолчанию```
 
 # SHARED FOLDERS
 # Folder Source   Folder Target
-c:/yii/www      /var/www
+```c:/yii/www```      ```/var/www```
 
 # System Packages
 php-mbstring php-zip php-imagick 
