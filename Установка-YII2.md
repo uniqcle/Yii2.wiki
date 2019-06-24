@@ -111,7 +111,7 @@ Composer можно поставить
 ```Оставляем по-умолч.```
 
 ##### Install MySQL
-```
+```php
 # Version
 5.7           # Версия MySql
 # Root Password
