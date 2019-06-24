@@ -18,7 +18,7 @@ yii               # Имя машины, отображаемое в VirtualBox
 ```Оставляем по-умолчанию```
 
 ##### SHARED FOLDERS
-# Folder Source   Folder Target
+##### Folder Source   Folder Target
 ```c:/yii/www```      ```/var/www```
 
 ##### System Packages
