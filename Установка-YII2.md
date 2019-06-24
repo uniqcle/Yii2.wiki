@@ -77,10 +77,72 @@ yii2backend.com
 /var/www/project/backend/web
 
 # VIRTUAL HOST DIRECTORY/LOCATION/FILES DIRECTIVES
-# PHP_HTML
+PHP_HTML_*
+ADD -> Basic PHP
 # Path
 /var/www/project/backend/web
+
+# Directory Index
+index.php
+
+# PHP_PHP_*
+# Path
+\.php$    # Для поддержки php-скриптов. Связываем Apache с fpm
+
+# остальное по-умолч.
 ```
+
+##### Let's Encrypt
+```Оставляем по-умолч. Спец. программа, чтобы делать защещенные соединения для сайтов```
+
+##### Install PHP
+```
+Composer можно поставить
+Остальное все по-умолч. 
+```
+
+##### Ruby
+```Оставляем по-умолч. Это требуется установщику```
+
+##### Python
+```Оставляем по-умолч.```
+
+##### NODE.JS и Install MariaDB
+```Оставляем по-умолч.```
+
+##### Install MySQL
+```
+# Version
+5.7           # Версия MySql
+# Root Password
+root
+
+# USERS
+# USER1 
+# Username
+yii2user  
+# Password
+123456
+
+# DATABASES
+# DB Name
+yii2advanced
+
+# GRANTS
+# User
+yii2user  
+# Database
+*.*
+# Privileges
+ALL
+```
+
+##### Install PostgreSQL, MongoDB, Redis, SQLite, MailHog, Beanstalkd, RabbitMQ, Elastic Search #####
+```Оставляем по-умолч.```
+
+Далее скачиваем архив ```puphpet.zip``` с ```Vagrantfile```
+
+
 
 #### Настройка Yii2
 
