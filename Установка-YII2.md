@@ -46,7 +46,7 @@ yii               # Имя машины, отображаемое в VirtualBox
 ```Снимаем галочку```
 
 ##### Install Apache
-```
+```php
 # Server Name (для Fronted)
 yii2frontend.ru
 
