@@ -1,7 +1,7 @@
 
 ### Installing YII2 
 
-#### Настройки Puphpet
+#### Настройки Vagrant через Puphpet
 ```php
 # MACHINES
 # Internal Identifier
@@ -14,10 +14,10 @@ yii               # Имя машины, отображаемое в VirtualBox
 2048              # Добавляем память в мб
 ```
  
-##### FORWARDED PORTS
+##### Forwarded ports
 ```Оставляем по-умолчанию```
 
-##### SHARED FOLDERS
+##### Shared Folders
 ##### Folder Source   Folder Target
 ```c:/yii/www```      ```/var/www```
 
