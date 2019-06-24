@@ -14,35 +14,35 @@ yii               # Имя машины, отображаемое в VirtualBox
 2048              # Добавляем память в мб
 ```
  
-# FORWARDED PORTS
+##### FORWARDED PORTS
 ```Оставляем по-умолчанию```
 
-# SHARED FOLDERS
+##### SHARED FOLDERS
 # Folder Source   Folder Target
 ```c:/yii/www```      ```/var/www```
 
-# System Packages
+##### System Packages
 php-mbstring php-zip php-imagick 
 
-# Users & Groups
+##### Users & Groups
 ```Оставляем по-умолч.```
 
-# Locale
+##### Locale
 ```Оставляем по-умолч.```
 
-# Firewall
+##### Firewall
 ```Оставляем по-умолч.```
 
-# Resolv
+##### Resolv
 ```Оставляем по-умолч.``` Позволяет указывать DNS-сервера для локально. машины. Но бывает из-за нее проблемы, поэтому лучше убрать 
 
-# Cron Jobs
+##### Cron Jobs
 ```Оставляем по-умолч.```
 
-# Custom Files
+##### Custom Files
 ```Оставляем по-умолч.```
 
-# Install Nginx
+##### Install Nginx
 ```Снимаем галочку```
 
 # Install Apache
