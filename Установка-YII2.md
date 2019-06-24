@@ -1,16 +1,48 @@
 
 ### Installing YII2 
-#### Установка от Виктора с puphpet для Vagrant
-Настройка Puphpet для Vagrant + сама установка на вирт. машину [>>>](https://www.youtube.com/watch?v=cJR4OZIHEc8)
 
-#### Некоторые Настройки Puphpet
+#### Настройки Puphpet
 ```php
+# MACHINES
+# Internal Identifier
+yii               # ID машины, с которой будем работать в консоле с помощью команд Vagrant. Лучше кратко называть
+# Hostname 
+yii               # Имя машины, отображаемое в VirtualBox
+# IP Address     
+192.168.56.101    # IP адрес Виртуалки. Обычно для VirtualBox этот IP
+# Memory
+2048              # Добавляем память в мб
+
+# FORWARDED PORTS
+Оставляем по-умолчанию
+
 # SHARED FOLDERS
 # Folder Source   Folder Target
-c:/yii/www      /var/www/project
+c:/yii/www      /var/www
 
 # System Packages
 php-mbstring php-zip php-imagick 
+
+# Users & Groups
+```Оставляем по-умолч.```
+
+# Locale
+```Оставляем по-умолч.```
+
+# Firewall
+```Оставляем по-умолч.```
+
+# Resolv
+```Оставляем по-умолч.``` Позволяет указывать DNS-сервера для локально. машины. Но бывает из-за нее проблемы, поэтому лучше убрать 
+
+# Cron Jobs
+```Оставляем по-умолч.```
+
+# Custom Files
+```Оставляем по-умолч.```
+
+# Install Nginx
+```Снимаем галочку```
 
 # Install Apache
 # Server Name (для Fronted)
