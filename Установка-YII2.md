@@ -1,15 +1,16 @@
 ### Before Installing
+проверяем установку следующих пакетов, чтобы во время установки не возникло ошибок
 ```php
 # Проверяем установленные apache, myslq, php
-php - v                                                                     # Смотрим какая версия php
-sudo apt-cache search php7-*                                                # Смотрим какие пакеты входят в php
+php - v                                         # Смотрим какая версия php
+sudo apt-cache search php7-*                    # Смотрим какие пакеты входят в php
 #Устанавливаем необходимые пакеты
 sudo apt-get install -y php7.0-gd 
 sudo apt-get install php7.0-intl
 sudo apt-get install php7.0-xsl
 sudo apt-get install php7.2-xml
 sudo apt-get install php7.2-mbstring
-sudo service apache2 reload                                                 #Можно перезагрузить apache 
+sudo service apache2 reload                     # Можно перезагрузить apache 
 ```
 
 ### Создаем БД (если еще не создана)
@@ -19,15 +20,15 @@ mysql -u root -p
 create database mysite_advanced; 
 
 # Создаем нового пользователя БД, у кот. будет удаленный доступ. 
-mysql -uroot –p                                   #Заходим в БД под root
+mysql -uroot –p                                 #Заходим в БД под root
 CREATE USER 'yii2'@'localhost' IDENTIFIED BY '123456';
 
-CREATE USER 'yii2'@'%' IDENTIFIED BY '123456';    #Для удалённого доступа. Знак %
+CREATE USER 'yii2'@'%' IDENTIFIED BY '123456';    Для удалённого доступа. Знак %
 #Даем права
 GRANT ALL ON *.* TO 'yii2'@'localhost';
 GRAnT ALL ON *.* TO 'yii2'@'%';
 
-# Для того, чтобы сайт работал с БД, необходимо отредактировать файл. Имя БД, пользователь, пароль
+# После установки фреймворка, отредактировать файл. Имя БД, пользователь, пароль
 cd common/config/main-local.php
 ```
 
