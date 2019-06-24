@@ -22,7 +22,7 @@ yii               # Имя машины, отображаемое в VirtualBox
 ```c:/yii/www```      ```/var/www```
 
 ##### System Packages
-php-mbstring php-zip php-imagick 
+```php-mbstring``` ```php-zip``` ```php-imagick```
 
 ##### Users & Groups
 ```Оставляем по-умолч.```
