@@ -12,7 +12,7 @@ sudo apt-get install php7.2-mbstring
 sudo service apache2 reload                                                 #Можно перезагрузить apache 
 ```
 
-# Создаем БД (если еще не создана)
+### Создаем БД (если еще не создана)
 ```php 
 # Создадим БД для расширенного шаблона
 mysql -u root -p
