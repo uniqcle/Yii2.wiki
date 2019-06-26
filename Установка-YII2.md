@@ -5,7 +5,7 @@
 php - v                                         # Смотрим какая версия php
 sudo apt-cache search php7-*                    # Смотрим какие пакеты входят в php
 #Устанавливаем необходимые пакеты
-sudo apt-get install -y php7.0-gd 
+sudo apt-get install -y php7.2-gd 
 sudo apt-get install php7.0-intl
 sudo apt-get install php7.0-xsl
 sudo apt-get install php7.2-xml
