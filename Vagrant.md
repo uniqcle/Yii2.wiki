@@ -1,4 +1,6 @@
-#### Настройки Vagrant через Puphpet
+#### Настройки Vagrant 
+```https://puphpet.com/```
+
 ```php
 # MACHINES
 # Internal Identifier
