@@ -21,7 +21,7 @@ yii               # Имя машины, отображаемое в VirtualBox
 ```c:/yii/www```      ```/var/www```
 
 ##### System Packages
-```php-mbstring``` ```php-zip``` ```php-imagick```
+```php7.2-mbstring``` ```php-zip``` ```php-imagick``` ```php7.2-gd``` ```php7.0-intl``` ```php7.0-xsl``` ```php7.2-xml```
 
 ##### Users & Groups
 ```Оставляем по-умолч.```
