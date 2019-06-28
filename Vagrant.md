@@ -1,4 +1,3 @@
-#### Настройки Vagrant 
 ```https://puphpet.com/```
 
 ```php
