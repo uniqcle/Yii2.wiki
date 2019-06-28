@@ -156,3 +156,12 @@ synced_folder:
 3. Переходим в папку ```0UGhr0```  
 
 4. Поднимаем виртуальную машину ```vagrant up```
+
+#### Команды Vagrant ####
+```php
+vagrant global-status  # Просмотр список запущенных виртуальных машин
+vagrant halt [id]      # Остановка машины
+vagrant up [id]        # Запуск машины
+vagrant ssh            # Зайти на сервер
+vagrant destroy [id]   # удалить виртуалку
+```
