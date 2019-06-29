@@ -1,4 +1,4 @@
-* [First App]()
+* [First App](https://github.com/uniqcle/Yii2/wiki/First-Apps#first-app)
 * [App with Database](https://github.com/uniqcle/Yii2/wiki/First-Apps#app-with-database)
 
 ### First App ###
