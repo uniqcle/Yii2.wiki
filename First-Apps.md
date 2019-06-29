@@ -15,4 +15,6 @@ class HelloWorldController extends Controller
     }
 }
 ```
-Страница доступна по адресу ```http://yii2frontend.com/hello-world/```
+Страница доступна по адресу ```http://yii2frontend.com/hello-world/```, 
+
+а также  ```http://yii2frontend.com/hello-world/index```, где ```hello-world``` - Controller, а ```index``` - Action
