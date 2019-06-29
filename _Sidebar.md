@@ -6,6 +6,7 @@
   - [Установка Yii2](https://github.com/uniqcle/Yii2/wiki/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-YII2)
   - [Доп. настройки Yii2](https://github.com/uniqcle/Yii2/wiki/%D0%94%D0%BE%D0%BF.-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-Yii2)
 * Developing
+  - [First Apps](https://github.com/uniqcle/Yii2/wiki/First-Apps)
   - [Миграции](https://github.com/uniqcle/Yii2/wiki/Migration)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
