@@ -34,3 +34,18 @@ RewriteEngine on
     # Если нет - перенаправляем запрос на index.php
     RewriteRule . index.php
 ```
+
+#### Включение Seo url ####
+
+Раскомментируем блок ```urlManager``` в ```frontend/config/main.php```
+
+```php
+...
+        'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'rules' => [
+            ],
+        ],
+...
+```
