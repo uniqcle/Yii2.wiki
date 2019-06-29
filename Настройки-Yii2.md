@@ -21,7 +21,7 @@ yii2user
 123456 
 ``` 
 
-#### Конфигурирование Apache ####
+#### Apache Config ####
 
 В папке ```frontend/web``` создаем файл ```.htaccess```, чтобы все запросы шли на index.php
 
