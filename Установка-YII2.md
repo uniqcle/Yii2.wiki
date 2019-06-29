@@ -50,7 +50,7 @@ php yii migrate                                              # Запускае�
 
 (по уомлч. уже установлено в yii2)
 
-Включаем модуль отладчика ```frontend/config/main-local.php```
+Включаем модуль отладчика на время разработки ```frontend/config/main-local.php```
 ```php
  $config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
