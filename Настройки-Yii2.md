@@ -22,7 +22,9 @@ yii2user
 ``` 
 
 #### Конфигурирование Apache ####
-файл .htaccess в frontend/web
+
+В папке ```frontend/web``` создаем файл ```.htaccess```, чтобы все запросы шли на index.php
+
 ```php
 RewriteEngine on
 
