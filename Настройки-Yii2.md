@@ -1,5 +1,5 @@
 
-#### WorkBench Settings
+#### WorkBench Settings via Vagrant
 ```php
 # Connection Name  
 yii2  
@@ -10,13 +10,13 @@ Standard TCP/IP over SSH
 # SSH UserName 
 vagrant  
 # SSH Key File 
-C:\yii\vagrantup\puphpet\files\dot\ssh\id_rsa  
+C:\Projects\yii2advanced\www\WSw5U6\puphpet\files\dot\ssh\id_rsa  
 # MySQL Hostname
 127.0.0.1  
 # MySQL Server Port
 3306 
 # Username 
-yii2-remote  
+yii2user 
 # Password 
 123456 
 ``` 
