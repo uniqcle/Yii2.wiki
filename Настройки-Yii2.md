@@ -1,5 +1,5 @@
 
-#### Настройки WorkBench
+#### WorkBench Settings
 ```php
 # Connection Name  
 yii2  
