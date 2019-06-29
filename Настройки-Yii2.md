@@ -24,7 +24,6 @@ yii2user
 #### Apache Config ####
 
 В папке ```frontend/web``` создаем файл ```.htaccess```, чтобы все запросы шли на index.php
-
 ```php
 RewriteEngine on
 
@@ -38,7 +37,6 @@ RewriteEngine on
 #### Включение Seo url ####
 
 Раскомментируем блок ```urlManager``` в ```frontend/config/main.php```
-
 ```php
 ...
         'urlManager' => [
