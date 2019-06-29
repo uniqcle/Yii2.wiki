@@ -95,7 +95,7 @@ class News
 }
 }
 ```
-Создаем в ```frontend/view``` файл ```index.php```
+Создаем в ```frontend/views/news``` файл ```index.php```
 ```php
 <?php foreach($listNews as $newsItem): ?>
     <h2><?=$newsItem['title']; ?></h2>
