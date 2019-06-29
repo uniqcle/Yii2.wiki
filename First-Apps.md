@@ -81,7 +81,6 @@ class NewsController extends Controller
 ```
 Создаем в ```frontend/models``` файл ```News.php```
 ```php
-
 namespace frontend\models;
 
 use Yii;
