@@ -1,3 +1,6 @@
+* [First App]()
+* [App with Database](https://github.com/uniqcle/Yii2/wiki/First-Apps#app-with-database)
+
 ### First App ###
 
 В папке ```frontend/controllers/``` создаем файл ```HelloWorldController.php```
