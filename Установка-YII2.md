@@ -48,7 +48,7 @@ php yii migrate                                              # Запускае�
 ```
 ###  Debug Yii
 
-Включаем модуль отладчика frontend/config/main-local.php
+Включаем модуль отладчика ```frontend/config/main-local.php```
 ```php
  $config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
