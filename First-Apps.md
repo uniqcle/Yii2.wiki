@@ -47,3 +47,58 @@ index.php
 ```php
 echo 'Hello, World!';
 ```
+
+### App with Database ###
+
+Создаем БД
+```mysql
+CREATE TABLE `yii2advanced`.`news` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(45) NULL,
+  `content` TEXT NULL,
+  `status` INT NULL,
+  PRIMARY KEY (`id`));
+```
+Создаем в ```frontend/controllers``` файл ```NewsController.php```
+```php
+<?php
+namespace frontend\controllers;
+
+use yii\web\Controller;
+use frontend\models\News;
+
+class NewsController extends Controller
+{
+    public function actionIndex(){
+
+        $listNews = News::getNewsList();
+
+        return $this->render('index', [
+            'listNews' => $listNews
+        ]);
+    }
+}
+```
+Создаем в ```frontend/models``` файл ```News.php```
+```php
+
+namespace frontend\models;
+
+use Yii;
+
+class News
+{
+    public static function  getNewsList(){
+
+        $sql = "SELECT * FROM news";
+        return Yii::$app->db->createCommand($sql)->queryAll();
+}
+}
+```
+Создаем в ```frontend/view``` файл ```index.php```
+```php
+<?php foreach($listNews as $newsItem): ?>
+    <h2><?=$newsItem['title']; ?></h2>
+    <p><?=$newsItem['content']; ?></p>
+<?php endforeach; ?>
+```
