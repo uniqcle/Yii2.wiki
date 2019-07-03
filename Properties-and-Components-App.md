@@ -28,3 +28,21 @@ $email = Yii::$app->params["adminEmail"];
 
 
 ###  Components
+Создаем новый класс в ```frontend/components/StringHelper.php```
+```php
+namespace frontend\components;
+
+class StringHelper
+{
+    //Укорачивание текста. На входе принимает какой-то аргумент
+    public function getShort($string){
+
+        return substr($string, 0, 20);
+    }
+}
+```
+
+Затем используем этот класс в модели ```News``
+```php
+
+```
