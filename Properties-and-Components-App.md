@@ -1,4 +1,4 @@
-##### Properties
+####  Properties
 Свойство ```язык сайта``` в ```frontend/config/main.php```
 ```php
 ...
@@ -27,4 +27,4 @@ $email = Yii::$app->params["adminEmail"];
 ```
 
 
-##### Components
+#### Components
