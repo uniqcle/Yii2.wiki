@@ -150,7 +150,9 @@ class News
 
             //Использование компонента StringHelper
             foreach($result as &$item):
-                $item['content'] = $helper2->getShort( $item['content'], 30 );
+                //$item['content'] = $helper2->getShort( $item['content'], 30 );
+                //или сокращенное название
+                $item['content'] = Yii::$app->stringHelper->getShort( $item['content'], 30 );
             endforeach;
 
         }
