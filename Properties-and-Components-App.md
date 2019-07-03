@@ -108,6 +108,7 @@ class News
 ...
 ```
 
+Затем в нашем классе в конструкторе забираем данные из параметров и записываем в свойство, с которым и будем работать.
 ```php
 namespace frontend\components;
 
@@ -149,7 +150,7 @@ class StringHelper
 ...
 ```
 
-Теперь мы можем его использовать, например в модели
+Теперь мы можем его использовать, например в модели. Отличается формой вызова
 ```php
 namespace frontend\models;
 
@@ -177,7 +178,6 @@ class News
                 //или сокращенное название
                 $item['content'] = Yii::$app->stringHelper->getShort( $item['content'], 30 );
             endforeach;
-
         }
 
         return $result;
