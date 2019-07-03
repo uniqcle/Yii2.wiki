@@ -76,8 +76,7 @@ class News
 }
 ```
 
-### Усовершенствованный компонент 
-Берем данные из параметров. 
+### Совершенствуем компонент. Берем данные из параметров. 
 
 Добавляем в параметры приложения ```frontend/config/params.php```
 ```php
@@ -109,5 +108,55 @@ class StringHelper
 
         return substr($string, 0, $limit );
     }
+}
+```
+
+### Совершенствуем компонент. Делаем объект компонента частью нашего приложения
+
+Регистрируем как компонент в конфигурации. 
+
+Для этого нам потребуется полное название класса. ```use frontend\components\StringHelper;``` 
+
+Переходим в ```frontend/config/main.php``` в разделе ```'components'``` добавляем:
+```php
+...
+        'stringHelper' => [
+            'class' => 'frontend\components\StringHelper'
+        ],
+...
+```
+
+Теперь мы можем его использовать, например в модели
+```php
+namespace frontend\models;
+
+use Yii;
+//use frontend\components\StringHelper; //Это можно удалить
+
+class News
+{
+    public static function  getNewsList($maxNewsInList){
+
+        $maxNewsInList = intval($maxNewsInList);
+
+        $sql = "SELECT * FROM news LIMIT ".$maxNewsInList;
+        $result =  Yii::$app->db->createCommand($sql)->queryAll();
+
+        //Создаем экземпляр класса StringHelper
+        //$helper = new StringHelper();
+        $helper2 = Yii::$app->stringHelper; //Создаем во время запуска приложения
+
+        if(!empty( $result ) && is_array( $result )){
+
+            //Использование компонента StringHelper
+            foreach($result as &$item):
+                $item['content'] = $helper2->getShort( $item['content'], 30 );
+            endforeach;
+
+        }
+
+        return $result;
+
+}
 }
 ```
