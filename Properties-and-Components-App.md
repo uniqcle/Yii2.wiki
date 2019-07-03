@@ -7,7 +7,7 @@ return [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'controllerNamespace' => 'frontend\controllers',
-    'language'=>'ru-Ru',
+    'language'=>'ru',
     'components' => [
 ...
 ```
@@ -18,8 +18,12 @@ return [
     'adminEmail' => 'admin@example.com',
 ];
 ```
-Вызов
+Вызов в любом месте приложения. Напр, в контроллере. 
 ```php
+use Yii; 
+...
+$email = Yii::$app->params["adminEmail"]; 
+...
 ```
 
 
