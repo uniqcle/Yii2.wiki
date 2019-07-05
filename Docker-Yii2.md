@@ -1,5 +1,6 @@
 ### Config Files 
-Создаем папку с проектом, напр. ```yii```
+Создаем папку с проектом, напр. [https://github.com/uniqcle/Docker/tree/master/yii2](yii2) 
+
 В ней ```docker```, ```web``` и ```docker-compose.yml```
 
 **docker**
