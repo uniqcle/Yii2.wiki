@@ -1,7 +1,12 @@
 ### Config Files 
 Создаем папку с проектом, напр. ```yii2``` ```https://github.com/uniqcle/Docker/tree/master/yii2```
 
-В ней ```docker```, ```web``` и ```docker-compose.yml```
+В ней 
+```php
+docker             # файлы конфигурации Docker
+web                # файлы с проектом
+docker-compose.yml # билдим его
+```
  
 apache2.conf
 ```
@@ -76,11 +81,6 @@ yii2frontend.loc.conf
 </VirtualHost>
 ```
 
-**web**
-```
--- файлы с проектом
-```
-
 **docker-compose.yml**
  ```
 version: '3'
@@ -119,16 +119,16 @@ services:
     - ./docker/database:/var/lib/mysql
 ```
 
-1. Compose build & up
+### 1. Поднимаем контейнеры
 
 Заходим в папку с проектом ```yii```
 ```php
 docker-compose build --no-cache
 docker-compose up -d
 ```
-2. Устанавливаем Framework
+### 2. Устанавливаем Yii2
 
-3. Правим файлы конфига
+### 3. Правим файлы конфига
 
 Правим файл конфига ```common/config/main-local.php``` ```mysql:host=db:3306;dbname=yii2advanced```
 ```php
@@ -155,6 +155,6 @@ return [
 ];
 ```
 
-4. Запускаем миграции
+### 4. Запускаем миграции
 
 Заходим в контейнер и ```php yii migrate```
