@@ -1,20 +1,8 @@
 ### Config Files 
-Создаем папку с проектом, напр. [https://github.com/uniqcle/Docker/tree/master/yii2](yii2) 
+Создаем папку с проектом, напр. ```yii2``` ```https://github.com/uniqcle/Docker/tree/master/yii2```
 
 В ней ```docker```, ```web``` и ```docker-compose.yml```
-
-**docker**
-```
-- conf
--- apache
---- apache2.conf
---- yii2frontend.loc.conf
-- php
---- php.ini
---- xdebug.ini
-- database
-- Dockerfile
-```
+ 
 apache2.conf
 ```
 # /etc/apache2/apache2.conf
