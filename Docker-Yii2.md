@@ -130,13 +130,16 @@ services:
     - ./docker/database:/var/lib/mysql
 ```
 
-### Compose build & up
+1. Compose build & up
 
 Заходим в папку с проектом ```yii```
 ```php
 docker-compose build --no-cache
-docker-compose up -id
+docker-compose up -d
 ```
+2. Устанавливаем Framework
+
+3. Правим файлы конфига
 
 Правим файл конфига ```common/config/main-local.php``` ```mysql:host=db:3306;dbname=yii2advanced```
 ```php
@@ -163,5 +166,6 @@ return [
 ];
 ```
 
-Запускаем миграции
+4. Запускаем миграции
+
 Заходим в контейнер и ```php yii migrate```
