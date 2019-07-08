@@ -10,7 +10,6 @@ docker-compose.yml # билдим его
 
 Dockerfile
 ```
-
 #инструкция FROM - указывает на базе какого обараза будем собирать наш контейнер.
 FROM ubuntu:latest
 
@@ -62,7 +61,6 @@ RUN rm -R /etc/apache2/sites-enabled/* /etc/apache2/sites-available/* /var/www/*
 
 #добавим конфигурацонный файл для виртуального сервера
 ADD ./docker/conf/apache/yii2frontend.loc.conf /etc/apache2/sites-enabled/yii2frontend.loc.conf
-
 
 #укажим дирректорию /var/www как рабочую
 WORKDIR /var/www
@@ -182,23 +180,45 @@ services:
     volumes:
     - ./docker/database:/var/lib/mysql
 ```
+### 1. Вносим правки
 
-### 1. Поднимаем контейнеры
+В Dockerfile
+```
+...
+ADD ./docker/conf/apache/yii2frontend.loc.conf /etc/apache2/sites-enabled/yii2frontend.loc.conf
+...
+``` 
+
+В файл ```[назв_сайта].loc.conf```
+
+```
+<VirtualHost *:80>
+	ServerName [назв_сайта].loc
+	ServerAdmin webmaster@localhost
+
+	DocumentRoot /var/www/web/frontend/web
+	<Directory "/var/www/web/frontend/web">
+...
+```
+Также не забываем добавлять для ```admin.[назв_сайта].loc.conf```
+
+
+### 2. Поднимаем контейнеры
 
 Заходим в папку с проектом ```yii```
 ```php
 docker-compose build --no-cache
 docker-compose up -d
 ```
-### 2. Устанавливаем Yii2
+### 3. Устанавливаем Yii2
 
-### 3. Создаем БД и пользователей 
+### 4. Создаем БД и пользователей 
 ```
 login: root
 password: password
 ```
 
-### 4. Правим файлы конфига
+### 5. Правим файлы конфига
 
 Правим файл конфига ```common/config/main-local.php``` ```mysql:host=db:3306;dbname=yii2advanced```
 ```php
@@ -224,6 +244,6 @@ return [
     ],
 ];
 ```
-### 5. Запускаем миграции
+### 6. Запускаем миграции
 
 Заходим в контейнер и ```php yii migrate```
