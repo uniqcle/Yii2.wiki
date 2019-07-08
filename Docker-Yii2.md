@@ -192,7 +192,13 @@ docker-compose up -d
 ```
 ### 2. Устанавливаем Yii2
 
-### 3. Правим файлы конфига
+### 3. Создаем БД и пользователей 
+```
+login: root
+password: password
+```
+
+### 4. Правим файлы конфига
 
 Правим файл конфига ```common/config/main-local.php``` ```mysql:host=db:3306;dbname=yii2advanced```
 ```php
@@ -218,7 +224,6 @@ return [
     ],
 ];
 ```
-
-### 4. Запускаем миграции
+### 5. Запускаем миграции
 
 Заходим в контейнер и ```php yii migrate```
