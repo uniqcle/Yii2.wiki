@@ -47,4 +47,67 @@
             ],
 ```
 В ```NewsController```
+```php
+namespace frontend\controllers; 
+
+use yii\web\Controller; 
+use frontend\models\News; 
+
+class NewsController extends Controller 
+{
+	public function actionIndex(){
+		
+		$newsItems = News::getNews(); 
+
+		return $this->render('index', [
+			'newsItems' => $newsItems, 
+		]); 
+
+	}
+
+	public function actionView($id){
  
+		$item = News::getNewsItem($id); 
+
+		return $this->render('view', [
+			'item' => $item,
+		]); 
+	}
+}
+```
+В модели ```News```
+```php
+namespace frontend\models; 
+use Yii; 
+class News 
+{
+	public static function getNews(){
+		$sql = "SELECT * FROM news "; 
+
+		return Yii::$app->db->createCommand($sql)->queryAll(); 
+	}
+
+	public static function getNewsItem($id){
+		$sql = "SELECT * FROM news WHERE id=".$id; 
+
+		return Yii::$app->db->createCommand($sql)->queryOne(); 
+	}
+}
+```
+В виде ```index```
+```php
+<?php foreach($newsItems as $item): ?>
+
+<h2> <a href = "/novosti/<?=$item["id"]; ?>"> <?=$item['title']; ?> </a> </h2>
+
+<p><?=$item['content']; ?></p>
+
+<?php endforeach; ?>
+
+<?php echo Yii::$app->urlManager->createUrl(['news/index']);  ?>
+```
+В виде ```view```
+```php
+<h2><?=$item["title"]; ?></h2>
+<p><?=$item["content"]; ?></p>
+```
