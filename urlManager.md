@@ -14,3 +14,11 @@ $rules = [
  'news'  => 'news/list'
 ]; 
 ```
+
+### urlManager Setup
+
+Чтобы настроить urlManager, необходимо:
+ 
+1. Перенаправить все запросы на Front Controller (файл index.php) [Apache Config](https://github.com/uniqcle/Yii2/wiki/%D0%94%D0%BE%D0%BF.-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-Yii2#apache-config)
+2. Настроить компонент urlManager в конфигурации приложения ```/var/www/manager.ru/frontend/config/main.php``` 
+ 
