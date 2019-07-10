@@ -202,6 +202,7 @@ ADD ./docker/conf/apache/yii2frontend.loc.conf /etc/apache2/sites-enabled/yii2fr
 ```
 Также не забываем добавлять для ```admin.[назв_сайта].loc.conf```
 
+На локальной машине не забываем в ```hosts```
 
 ### 2. Поднимаем контейнеры
 
