@@ -121,4 +121,12 @@ echo Yii::$app->urlManager->createUrl(['news/view', 'id' => $item['id']]);
 ```php
 <h2><?=$item["title"]; ?></h2>
 <p><?=$item["content"]; ?></p>
+
+<a href = "<?php echo Yii::$app->urlManager->createUrl(['news/index']) ?>">Назад</a>
+```
+или с использованием helpers
+```php
+use yii\helpers\Url; 
+
+<a href = "<?php echo Url::to(['news/index']) ?>">Назад</a>
 ```
