@@ -96,6 +96,7 @@ class News
 ```
 В виде ```index```
 ```php
+
 <?php foreach($newsItems as $item): ?>
 
 <h2> <a href = "/novosti/<?=$item["id"]; ?>"> <?=$item['title']; ?> </a> </h2>
@@ -104,7 +105,25 @@ class News
 
 <?php endforeach; ?>
 
+# Без параметров
+
 <?php echo Yii::$app->urlManager->createUrl(['news/index']);  ?>
+
+
+# с передачей параметров
+<?php Yii::$app->urlManager->createUrl(['news/view', 'id' => $item['id']]);  ?>
+
+
+<?php foreach($newsItems as $item): ?>
+
+<h2> <a href = "<?php echo Yii::$app->urlManager->createUrl(['news/view', 'id' => $item['id']]);  ?> ">
+	 <?=$item['title']; ?> 
+	</a> 
+</h2>
+
+<p><?=$item['content']; ?></p>
+
+<?php endforeach; ?>
 ```
 В виде ```view```
 ```php
