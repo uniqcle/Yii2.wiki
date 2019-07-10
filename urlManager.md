@@ -37,3 +37,30 @@
             ],
 ...
 ```
+
+### Пример работы с urlManager
+В файле ```/frontend/config/main.php``` вносим правки ```'novosti/<id:\d+>' => 'news/view'``` id будет поступать в Controller
+```php
+'rules' => [
+              'novosti' => 'news/index', 
+              'novosti/<id:\d+>' => 'news/view'
+            ],
+```
+В ```NewsController```
+```php
+namespace frontend\controllers; 
+
+use yii\web\Controller; 
+
+class NewsController extends Controller 
+{
+	...
+	public function actionView($id){
+		//echo $id; die; 
+		$item = News::getNewsItem($id); 
+		return $this->render('view', [
+			'item' => $item,
+		]); 
+	}
+}
+```
