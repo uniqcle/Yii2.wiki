@@ -47,20 +47,4 @@
             ],
 ```
 В ```NewsController```
-```php
-namespace frontend\controllers; 
-
-use yii\web\Controller; 
-
-class NewsController extends Controller 
-{
-	...
-	public function actionView($id){
-		//echo $id; die; 
-		$item = News::getNewsItem($id); 
-		return $this->render('view', [
-			'item' => $item,
-		]); 
-	}
-}
-```
+ 
