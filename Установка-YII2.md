@@ -15,6 +15,8 @@ sudo service apache2 reload                     # Можно перезагру�
 
 ### Создаем БД (если еще не создана)
 ```php 
+select user, host from mysql.user;
+
 # Создадим БД для расширенного шаблона
 mysql -u root -p
 create database mysite_advanced; 
