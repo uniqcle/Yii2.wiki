@@ -30,4 +30,10 @@
 
 2. Настроить компонент urlManager в конфигурации приложения 
 ```/var/www/[site_name]/frontend/config/main.php``` 
- 
+ ```php
+...
+'rules' => [
+                 'novosti'  => 'news/list'
+            ],
+...
+```
