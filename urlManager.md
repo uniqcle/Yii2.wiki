@@ -5,20 +5,29 @@
 | О компании        | /about |Метод actionAbout() в классе SiteController |site/about |
 | Все новости       | /news |Метод actionList() в классе NewsController   |news/list |
 
-Роль urlManager - это найти подходящий маршрут согласно правилам  и передать работу в соответствующий обработчик. 
+Роль urlManager - это найти подходящий маршрут согласно правилам  и передать работу в соответствующий обработчик. ```/frontend/config/main.php``` 
 ```php
 # Прописываем маршруты
-$rules = [
- '/'     => 'site/index',
- 'about' => 'site/about'
- 'news'  => 'news/list'
-]; 
+...
+'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'rules' => [
+                 '/'     => 'site/index',
+                 'about' => 'site/about'
+                 'news'  => 'news/list'
+            ],
+        ],
+...
 ```
 
 ### urlManager Setup
 
 Чтобы настроить urlManager, необходимо:
  
-1. Перенаправить все запросы на Front Controller (файл index.php) [Apache Config](https://github.com/uniqcle/Yii2/wiki/%D0%94%D0%BE%D0%BF.-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-Yii2#apache-config)
-2. Настроить компонент urlManager в конфигурации приложения ```/var/www/manager.ru/frontend/config/main.php``` 
+1. Перенаправить все запросы на Front Controller (файл index.php) 
+[Apache Config](https://github.com/uniqcle/Yii2/wiki/%D0%94%D0%BE%D0%BF.-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-Yii2#apache-config)
+
+2. Настроить компонент urlManager в конфигурации приложения 
+```/var/www/[site_name]/frontend/config/main.php``` 
  
