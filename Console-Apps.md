@@ -113,3 +113,5 @@ class MailerController extends Controller
  </tbody>
 </table>
 ```
+### Настройка Crone
+```https://crontab.guru/```
