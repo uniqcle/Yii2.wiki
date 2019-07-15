@@ -17,4 +17,6 @@ class MailerController extends Controller
 	}
 }
 ```
-Затем переходим на сервер в папку приложения ```/var/www/project``` и запускаем ```php yii mailer/send```, где ```mailer```-Controller, а ```send``` - action. 
+Затем переходим на сервер в папку приложения ```/var/www/project``` 
+
+запускаем ```php yii mailer/send```, где ```mailer```-Controller, а ```send``` - action. 
