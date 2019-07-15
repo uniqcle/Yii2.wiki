@@ -58,7 +58,7 @@ class MailController extends Controller
 					'anyMessage' => $anyMessage
 					]) 
 	            ->setFrom( [$adminEmail => $adminName] ) 
-	            ->setTo( 'it@sibagrotrade.ru' ) // кому отправляем  
+	            ->setTo( 'it@mail.ru' ) // кому отправляем  
 	            ->setSubject( $textTitle ) // тема письма
 /*	            ->setTextBody('Текст...') //  Закомментировать, если передаем в View
 	            ->setHtmlBody('Текст...')*/
