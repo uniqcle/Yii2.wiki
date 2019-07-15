@@ -27,9 +27,9 @@
 <?php
 return [
 ...
-    'adminEmail' => 'it@sibagrotrade.ru', 
+    'adminEmail' => 'it@*****.ru', 
     'adminName' => 'Андрей', 
-    'adminPassword' => 'X1232705K'
+    'adminPassword' => '******'
 ];
 ```
 
