@@ -115,3 +115,9 @@ class MailerController extends Controller
 ```
 ### Настройка Crone
 ```https://crontab.guru/```
+
+Запуск скрипта происходит по полному пути до скрипта ```php /var/www/project/yii mailer/send```
+
+Затем строку ```* * * * * php /var/www/project/yii mailer/send``` в расписание планировщика. 
+
+Переходим в него ```crontab -e```
