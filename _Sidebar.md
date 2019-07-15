@@ -8,6 +8,7 @@
 * Developing
   - [First Apps](https://github.com/uniqcle/Yii2/wiki/First-Apps)
   - [Props/Components](https://github.com/uniqcle/Yii2/wiki/Properties-and-Components-App)
+  - [Mail Component](https://github.com/uniqcle/Yii2/wiki/Mail-Component)
   - [urlManager](https://github.com/uniqcle/Yii2/wiki/urlManager)
   - [Миграции](https://github.com/uniqcle/Yii2/wiki/Migration)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
