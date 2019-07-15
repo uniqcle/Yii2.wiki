@@ -53,7 +53,7 @@ return [
     'adminPassword' => '*****'
 ];
 ```
-В файле ```common/controllers/MailerController.php
+В файле ```common/controllers/MailerController.php```
 ```php
 namespace console\controllers; 
 
