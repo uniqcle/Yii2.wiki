@@ -10,6 +10,7 @@
   - [Props/Components](https://github.com/uniqcle/Yii2/wiki/Properties-and-Components-App)
   - [Mail Component](https://github.com/uniqcle/Yii2/wiki/Mail-Component)
   - [urlManager](https://github.com/uniqcle/Yii2/wiki/urlManager)
+  - [Console Apps](https://github.com/uniqcle/Yii2/wiki/Console-Apps)
   - [Миграции](https://github.com/uniqcle/Yii2/wiki/Migration)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
