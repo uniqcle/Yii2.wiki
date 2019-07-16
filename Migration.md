@@ -1,21 +1,22 @@
 Миграции являются частью Консольного приложения и находятся в ```console/migrations```
 
-
-
-
-
-
-
-
-
-### Создание миграций ###
-Для создания файла миграции в папке с проектом создаем миграцию 
+### Создание миграций
+Создание таблицы подписчики
 ```php
-php yii migrate/create create_table_subscribers 
-```
-где ``` create_table_subscribers ``` название самой миграции, что будет делать, т.е создавать таблицу подписчиков. 
+cd /var/www/yii2site.ru                        # Переходим в папку проекта
+php yii migrate/create create_table_subscriber # Создаем миграцию, где create_table_subscriber - назв. миграции
+m190716_044922_create_table_subscribers.php    # В папке console/migration появился новый файл
 
-появляется файл m190223_130854_create_table_subscribers.php в console/migrations.
+
+```
+
+
+
+
+
+
+
+ 
 
 #### Пример файла миграции ####
 ```php
