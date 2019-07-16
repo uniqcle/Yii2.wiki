@@ -46,61 +46,42 @@ php yii migrate/up    # запуск всех миграции. Поскольк
 
 ### Альтернативный способ создания миграций ###
 
-#### Генерация миграция ####
+Создание таблицы подписчики
 ```php
-php yii migrate/create create_subscribers_table
+php yii migrate/create create_subscribers_table  #где  create_<name_table>_table команда с названием таблицы
 ```
-где ```create_<name_table>_table``` команда с названием таблицы
+при этом создается файл m190716_073752_create_subscribers_table.php
 
-при этом создается файл m190223_142500_create_posts_table.php
 ```php
 use yii\db\Migration;
 
-class m190223_142500_create_posts_table extends Migration
+class m190716_073752_create_subscribers_table extends Migration
 {
     public function safeUp()
     {
-        $this->createTable('{{%posts}}', [
+        $this->createTable('{{%subscribers}}', [
             'id' => $this->primaryKey(),
-            'title' => $this->string(200),
-            'text' => $this->string(),
-            'author_id' => $this->integer(),
-            'data' => $this->date("Y-m-d")
+            'email' => $this->string(200)
         ]);
     }
- 
+
     public function safeDown()
     {
-        $this->dropTable('{{%posts}}');
+        $this->dropTable('{{%subscribers}}');
     }
 }
 ```
+
 ### Применение миграций ###
-Для применения миграций используется команда:
+
 ```php
-yii migrate      // Для применения нескольких миграций  
-
-yii migrate/up 2 //где 2 – число применяемых миграций
-
-# Для применения определённой версии миграции используется команда:
-
-yii migrate/to 141018_180924 //где 141018_180924 – timestamp миграций
-
-# Команда для отката миграции
-
-yii migrate/down [step]     //[step] – количество отменяемых миграций
-
-# Для повторного применения миграции применяется команда
-
-yii migrate/redo [step]     //[step] – количество повторно применяемых миграций
-
-#Просмотр примененных миграций:
-
-yii migrate/history [limit] //[limit] – количество выводимых записей 
-
-# Просмотр списка новых миграций, которые ещё не были применены:
-
-yii migrate/new [limit]     //[limit] – количество выводимых записей
+yii migrate                  # Для применения нескольких миграций  
+yii migrate/up 2             # где 2 – число применяемых миграций
+yii migrate/to 141018_180924 # Для применения определённой версии миграции где 141018_180924 – timestamp миграций
+yii migrate/down [step]      # Команда для отката [step] – количество отменяемых миграций
+yii migrate/redo [step]      # Для повторного применения миграции [step] – количество повторно применяемых миграций
+yii migrate/history [limit]  # Просмотр примененных миграций [limit] – количество записей 
+yii migrate/new [limit]      # Просмотр новых миграций, которые ещё не были применены. [limit] – кол-во записей
 ```
 
 ### Документация
