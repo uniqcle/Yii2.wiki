@@ -110,6 +110,10 @@ createIndex() # создание индекса
 dropIndex()   # удаление индекса
 ```
 
+# Атрибуты полей
+```php
+```
+
 ### Документация
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
 * [Миграции](https://github.com/yiisoft/yii2/blob/master/docs/guide-ru/db-migrations.md)
