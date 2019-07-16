@@ -5,44 +5,43 @@
 ```php
 cd /var/www/yii2site.ru                        # Переходим в папку проекта
 php yii migrate/create create_table_subscriber # Создаем миграцию, где create_table_subscriber - назв. миграции
-m190716_044922_create_table_subscribers.php    # В папке console/migration появился новый файл
-
-
 ```
 
-
-
-
-
-
-
- 
-
-#### Пример файла миграции ####
+В папке console/migration появился новый файл m190716_044922_create_table_subscribers.php
 ```php
 use yii\db\Migration;
 
-class m190223_130854_create_table_subscribers extends Migration
+class m190716_044922_create_table_subscribers extends Migration
 {
+
     public function safeUp()
     {
-        $sql = "CREATE TABLE subscribers (order_id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT, amount DOUBLE );"; 
-        Yii::$app->db->createCommand($sql)->execute();
+        $sql =  "CREATE TABLE `yii2advanced`.`subscribers` (
+                  `id` INT(11) UNSIGNED NOT NULL,
+                  `email` VARCHAR(45) NOT NULL,
+                  PRIMARY KEY (`id`),
+                  UNIQUE INDEX `id_UNIQUE` (`id` ASC) VISIBLE,
+                  UNIQUE INDEX `email_UNIQUE` (`email` ASC) VISIBLE); "; 
+
+        Yii::$app->db->createCommand($sql)->execute(); 
+
     }
+
 
     public function safeDown()
     {
-        $sql = "DROP TABLE subscribers;"; 
-        Yii::$app->db->createCommand($sql)->execute();
+        $sql = "DROP TABLE IF EXISTS `subscribers`;"; 
+
+        Yii::$app->db->createCommand($sql)->execute(); 
     }
 }
-
 ```
 
 #### Запуск миграции #### 
-```php yii migrate/up 1``` запуск по одной миграции (предпочтительнее), чем
-
-```php yii migrate/up ``` запуск всех миграции. Поскольку возникает меньше ошибок.
+```php
+php yii migrate/up 1  # запуск по одной миграции (предпочтительнее), чем
+php yii migrate/up    # запуск всех миграции. Поскольку возникает меньше ошибок 
+``` 
 
 ### Альтернативный способ создания миграций ###
 
