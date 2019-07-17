@@ -150,4 +150,6 @@ public function up() {
 * [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
 * [Класс Миграция](https://www.yiiframework.com/doc/api/2.0/yii-db-migration)
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
+
+### Дополнительные статьи и материалы
 * [Проектирование БД](https://sawtech.ru/tehno-blog/rabota-s-yii2-proektirovanie-bazy-dannyh/)
