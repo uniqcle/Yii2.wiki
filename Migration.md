@@ -133,7 +133,7 @@ public function up() {
         ], $tableOptions);
  
         $this->createIndex('idx_org_name', '{{%organization}}', 'name');
-        $this->createIndex('idx_org_status', '{{%organization}}', 'status');
+        $this->alterColumn ( '{{organization}}', 'updated_at', $this->integer() ); 
  
     }
  
