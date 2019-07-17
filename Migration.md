@@ -111,6 +111,41 @@ createIndex() # создание индекса
 dropIndex()   # удаление индекса
 ```
 
+
+### Пример: 
+```php
+use yii\db\Schema; 
+use yii\db\Migration; 
+class m151231_064302_create_organization_table extends Migration 
+{ 
+public function up() { 
+            $tableOptions = null; 
+            if ($this->db->driverName === 'mysql') {
+            $tableOptions = 'CHARACTER SET utf8 COLLATE utf8_general_ci ENGINE=InnoDB';
+        }
+ 
+        $this->createTable('{{%organization}}', [
+            'id' => $this->primaryKey(),
+            'created_at' => $this->integer()->notNull(),
+            'updated_at' => $this->integer()->notNull(),
+            'name' => $this->string()->notNull(),
+            'status' => $this->smallInteger()->notNull()->defaultValue(0),
+        ], $tableOptions);
+ 
+        $this->createIndex('idx_org_name', '{{%organization}}', 'name');
+        $this->createIndex('idx_org_status', '{{%organization}}', 'status');
+ 
+    }
+ 
+    public function down()
+    {
+        echo "m151231_064302_create_organization_table cannot be reverted.\n";
+        //$this->dropTable('{{%organization}}');
+        return false;
+    }
+}
+```
+
 ### Документация
 * [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
 * [Класс Миграция](https://www.yiiframework.com/doc/api/2.0/yii-db-migration)
