@@ -112,8 +112,7 @@ dropIndex()   # удаление индекса
 ```
 
 # Атрибуты полей
-```php
-```
+* [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
 
 ### Документация
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
