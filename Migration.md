@@ -111,9 +111,7 @@ createIndex() # создание индекса
 dropIndex()   # удаление индекса
 ```
 
-# Атрибуты полей
-* [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
-
 ### Документация
+* [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
+* [Класс Миграция](https://www.yiiframework.com/doc/api/2.0/yii-db-migration)
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
-* [Миграции](https://github.com/yiisoft/yii2/blob/master/docs/guide-ru/db-migrations.md)
