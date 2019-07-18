@@ -121,3 +121,18 @@ class MailerController extends Controller
 Затем строку ```* * * * * php /var/www/project/yii mailer/send``` в расписание планировщика. 
 
 Переходим в него ```crontab -e```
+
+### Вывод в консоль 
+```php
+namespace console\controllers; 
+
+use yii\console\Controller; 
+use yii\helpers\Console; 
+
+class DateController extends Controller 
+{
+	public function actionGetDate(){
+		Console::output( "test" ); 
+	}
+}
+```
