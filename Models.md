@@ -44,7 +44,6 @@ class StuffController extends Controller
 		//Если к единичному свойству
 		echo $stuff1->firstName;  
 
-
 		//1. Реализация интерфейса ArrayAccess.
 		//Обеспечивает к объектам как к массиву. 
 		echo $stuff1['firstName']; 
