@@ -41,6 +41,9 @@ class StuffController extends Controller
 		$stuff1 -> middleName = 'Andreevich'; 
 		$stuff1 -> salary = 120000; 
 
+		//Если к единичному свойству
+		echo $stuff1->firstName;  
+
 
 		//1. Реализация интерфейса ArrayAccess.
 		//Обеспечивает к объектам как к массиву. 
