@@ -13,6 +13,7 @@
   - [Console Apps](https://github.com/uniqcle/Yii2/wiki/Console-Apps)
   - [Migrations](https://github.com/uniqcle/Yii2/wiki/Migration)
   - [Models](https://github.com/uniqcle/Yii2/wiki/Models)
+  - [Traits](https://github.com/uniqcle/Yii2/wiki/Traits)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
 * Tasks
