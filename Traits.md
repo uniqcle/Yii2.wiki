@@ -1,2 +1,49 @@
 > Трейт - позволяет избегать повторного использования методов в разных классах
-Создаем ```Example``` в моделях 
+
+Создаем в моделях папку ```example``` в ней 2 метода 
+
+```frontend/models/example/Animal.php```
+```php
+namespace frontend\models\example; 
+
+class Animal 
+{
+	public function walk(){
+		echo 'I can walk'; 
+	}
+}
+```
+```frontend/models/example/Human.php```
+```php
+namespace frontend\models\example; 
+
+class Human 
+{
+	public function walk(){
+		echo "I can walk"; 
+	}
+}
+```
+В контроллере ```frontend/controllers/ExampleController.php```
+```php
+namespace frontend\controllers; 
+
+use yii\web\Controller; 
+
+use frontend\models\example\Animal; 
+use frontend\models\example\Human; 
+
+class ExampleController extends Controller 
+{
+	public function actionMove(){
+
+		$animal = new Animal(); 
+		$human = new Human(); 
+
+		$animal->walk();
+		$human->walk(); 
+
+	}
+}
+```
+Чтобы избежать дублирования кода
