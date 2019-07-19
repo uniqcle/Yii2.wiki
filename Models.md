@@ -42,7 +42,7 @@ class StuffController extends Controller
 		$stuff1 -> salary = 120000; 
 
 
-		//Реализация интерфейса ArrayAccess.
+		//1. Реализация интерфейса ArrayAccess.
 		//Обеспечивает к объектам как к массиву. 
 		echo $stuff1['firstName']; 
 		echo $stuff1['lastName']; 
@@ -50,7 +50,7 @@ class StuffController extends Controller
 		echo $stuff1['salary'];
 
 
-		//Реализация интерфейса Traversable
+		//2. Реализация интерфейса Traversable
 		//Можно обходить с помощью чикла foreach
 		foreach($stuff1 as $attribute => $value):
 			echo "$attribute : $value";
@@ -63,14 +63,28 @@ class StuffController extends Controller
 		endforeach; 
 
 
-		//Реализация интерфейса Arrayable
+		//3. Реализация интерфейса Arrayable
 		//С помощью метода toArray() представление атрибутов stuff в ввиде массива
 		$array = $stuff1->toArray(); 
 
 		debug($array); 
 
 
+		//4. Получить список всех атрибутов, обратившись к методу getAttributes()
+		$attrArray1 = $stuff1->getAttributes(); 
 
+		debug($attrArray1); 
+
+
+		//5. Получить список всех аттрибутов из св-ва attributes
+		$attrArray2 = $stuff1->attributes; 
+
+		debug($attrArray2); 
+
+		//6. Получить список все аттрибутов из метода attributes()
+		$attrArray3 = $stuff1->attributes(); 
+
+		debug($attrArray3); 
 	}
 }
 ```
