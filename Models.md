@@ -20,6 +20,8 @@ class Stuff extends Model
 
 }
 ```
+Доступ к элементам объекта
+
 Создаем ```frontend/controllers/StuffController.php```
 ```php
 namespace frontend\controllers; 
