@@ -46,4 +46,25 @@ class ExampleController extends Controller
 	}
 }
 ```
-Чтобы избежать дублирования кода
+Чтобы избежать дублирования кода создаем ```frontend/models/example/SpecialTrait.php```
+```php
+namespace frontend\models\example; 
+
+trait SpecialTrait
+{
+
+	public function walk(){
+		echo "I can walk"; 
+	}
+
+}
+```
+А в классах ```Animal```, ```Human``` добавляем конструкцию ```use```
+```php
+namespace frontend\models\example; 
+
+class Animal 
+{
+	use SpecialTrait; 
+}
+```
