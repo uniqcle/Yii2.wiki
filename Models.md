@@ -91,3 +91,13 @@ class StuffController extends Controller
 }
 ```
 ### Upload data. Validation
+
+Для защиты подделки запроса Bad Request (#400). Необходимо внести изменения в файл ```frontend/config/main.php```
+```php
+'components' => [
+        'request' => [
+            'csrfParam' => '_csrf-frontend',
+            'enableCsrfValidation' => false,
+        ],
+...
+```
