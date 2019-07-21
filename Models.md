@@ -91,7 +91,44 @@ class StuffController extends Controller
 }
 ```
 ### Upload data. Validation
+В Controller ```frontend/controllers/NewsletterController.php```
+```php
+namespace frontend\controllers; 
 
+use yii\web\Controller; 
+
+use Yii; 
+use frontend\models\Newsletter; 
+
+class NewsletterController extends Controller 
+{	
+	//Страница подписки
+	public function actionSubscribe(){
+		
+		$formData = Yii::$app->request->post(); //Загружает данные из глобального массива POST
+
+		$model = new Newsletter(); 
+
+		if( Yii::$app->request->isPost ){ //isPost - переменная. Post запрос был  или нет. 
+
+			//Загружаем данные в модель
+			$model->email = $formData['email']; 
+
+			//Процедура валидации по правилам и сохранение в БД
+			if( $model->validate() && $model->save() ){
+
+				//Устанавливаем Flash сообщение
+				Yii::$app->session->setFlash('subscribeStatus', 'Вы успешно подписались!');
+			} 	
+
+		}
+
+		return $this->render('subscribe', [
+			'model' => $model 
+		]);
+	}
+}
+```
 Для защиты подделки запроса Bad Request (#400). Необходимо внести изменения в файл ```frontend/config/main.php```
 ```php
 'components' => [
@@ -100,4 +137,77 @@ class StuffController extends Controller
             'enableCsrfValidation' => false, //Отключить Csrf валидацию
         ],
 ...
+```
+В Model ```frontend/models/Newsletter.php```
+```php
+namespace frontend\models; 
+
+use Yii; 
+use yii\base\Model; 
+
+class Newsletter extends Model
+{
+	public $email; 
+
+	//Правила валидации
+	public function rules(){
+
+		return [
+			//[['поле'], 'валидатор']
+			[['email'], 'required'],
+			[['email'], 'email']
+		];
+	}
+
+	//Сохранение данных в БД
+	public function save(){
+		$sql = "INSERT INTO subscribers (id, name, email) VALUES (null, null, '{$this->email}'); "; 
+
+		return Yii::$app->db->createCommand($sql)->execute();
+	}
+
+}
+```
+Во View ```frontend/views/newsletter/subscribe.php```
+```php
+//Если есть ошибки
+if( $model->hasErrors() ){
+
+//Если валидация не прошла. В модель записываются ошибки валидации
+//Эти ошибки можно вызвать методом getErrors() это массив
+$errors = $model->getErrors(); 
+
+}
+
+
+//Проверяем записано ли Flash сообщение
+if( Yii::$app->session->hasFlash('subscribeStatus') ){
+
+	echo Yii::$app->session->getFlash('subscribeStatus');
+}
+
+?>
+
+<form method = "post">
+  <div class="form-group row">
+    <label for="inputName" class="col-sm-2 col-form-label">Your name</label>
+    <div class="col-sm-10">
+      <input type="name" name = "name" class="form-control" id="inputName" placeholder="John Doe">
+    </div>
+  </div>
+
+    <div class="form-group row">
+    <label for="inputEmail3" class="col-sm-2 col-form-label">Email</label>
+    <div class="col-sm-10">
+      <input type="email" name = "email" class="form-control" id="inputEmail3" placeholder="jonh@google.com">
+    </div>
+  </div>
+ 
+  
+  <div class="form-group row">
+    <div class="col-sm-10">
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </div>
+  </div>
+</form>
 ```
