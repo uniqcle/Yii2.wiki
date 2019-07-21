@@ -211,3 +211,4 @@ if( Yii::$app->session->hasFlash('subscribeStatus') ){
   </div>
 </form>
 ```
+### Scenarios()
