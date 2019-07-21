@@ -97,7 +97,7 @@ class StuffController extends Controller
 'components' => [
         'request' => [
             'csrfParam' => '_csrf-frontend',
-            'enableCsrfValidation' => false,
+            'enableCsrfValidation' => false, //Отключить Csrf валидацию
         ],
 ...
 ```
