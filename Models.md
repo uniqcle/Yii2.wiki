@@ -1,5 +1,7 @@
 > Models реализует логику и работает с данными
-
+* [Attributes](https://github.com/uniqcle/Yii2/wiki/Models#attributes)
+* [Upload data. Validation](https://github.com/uniqcle/Yii2/wiki/Models#upload-data-validation)
+* [Scenarios](https://github.com/uniqcle/Yii2/wiki/Models#scenarios)
 Расширяемся от базового класса ```yii\base\Model```
 
 ### Attributes
