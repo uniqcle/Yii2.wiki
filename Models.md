@@ -214,3 +214,217 @@ if( Yii::$app->session->hasFlash('subscribeStatus') ){
  * [Core Validators](https://yiiframework.com.ua/ru/doc/guide/2/tutorial-core-validators/)
 
 ### Scenarios()
+В контроллере ```frontend/controllers/EmployeeController.php```
+```php
+namespace frontend\controllers; 
+
+use Yii; 
+use yii\web\Controller; 
+use frontend\models\Employee; 
+
+class EmployeeController extends Controller 
+{
+	// Регистрация сотрудника
+	public function actionRegister(){
+
+		$model = new Employee(); 
+
+		$model->scenario = Employee::SCENARIO_EMPLOYEE_REGISTER; 
+
+		$formData = Yii::$app->request->post();
+
+		
+		if( Yii::$app->request->isPost ){
+
+		//Безопасное массовое присваивание. Согласно сценариям
+		$model->attributes = $formData; 
+
+			if( $model->validate() && $model->register() ){
+
+				Yii::$app->session->setFlash('success', 'Вы успешно зарегестрированы');				
+
+			}  
+		}
+
+		return $this->render('register', [
+			'model' => $model
+		]);
+	}
+
+	//Обновление информации по сотруднику
+	public function actionUpdate(){
+
+		$model = new Employee(); 
+
+		$model->scenario = Employee::SCENARIO_EMPLOYEE_UPDATE; 
+
+		$formData = Yii::$app->request->post(); 
+
+		if( Yii::$app->request->isPost ){
+
+			$model->attributes = $formData; 
+
+			if( $model->validate() && $model->update() ){
+
+				Yii::$app->session->setFlash('success', 'Вы успешно обновили информацию!');
+
+			}
+
+		}
+
+		return $this->render('update', [
+			'model' => $model
+		]);
+	}
+}
+```
+В модели ```frontend/models/Employee.php```
+```php
+namespace frontend\models; 
+
+use Yii; 
+use yii\base\Model; 
+
+class Employee extends Model 
+{	
+	//Имя сценариев - их лучше поместить в константы
+	const SCENARIO_EMPLOYEE_REGISTER = 'employee_register'; 
+	const SCENARIO_EMPLOYEE_UPDATE =   'employee_update'; 
+
+	public $firstName; 
+	public $lastName; 
+	public $middleName; 
+	public $salary; 
+	public $email; 
+
+	//Возвращает массив, в котором перечислены сценарии и атрибуты, которые в них используются
+	public function scenarios(){
+
+		return [
+			self::SCENARIO_EMPLOYEE_REGISTER => ['firstName', 'lastName', 'middleName', 'salary', 'email'], 
+			self::SCENARIO_EMPLOYEE_UPDATE => ['firstName', 'lastName', 'middleName', 'salary']
+		]; 
+	}
+
+	public function rules(){
+
+		return [
+			[['email'], 'email'], 
+			[['firstName', 'lastName', 'salary', 'email'], 'required'],
+			['firstName', 'string', 'min' => 2], 
+			[['lastName', 'middleName'], 'string', 'min' => 3], 
+			[['salary'], 'number', 'min' => 20000, 'max' => 100000], 
+			['middleName', 'required', 'on' => self::SCENARIO_EMPLOYEE_UPDATE]
+		]; 
+	}
+
+	public function register(){
+
+		return true; 
+	}
+
+	public function update(){
+
+		return true; 
+	}
+}
+```
+Во вью ```frontend/views/employee/register.php```
+```php
+//Если есть ошибки
+if( $model->hasErrors() ){
+
+//Если валидация не прошла. В модель записываются ошибки валидации
+//Эти ошибки можно вызвать методом getErrors() это массив
+$errors = $model->getErrors(); 
+foreach($errors as $error):
+  foreach($error as $item):
+    echo $item.'</br>'; 
+  endforeach; 
+endforeach; 
+}
+?>
+<h3>Register employee</h3>
+<form method = "POST">
+  <div class="form-group row">
+    <label for="firstName" class="col-sm-2 col-form-label">Your first name*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "firstName" class="form-control" id="firstName" placeholder="min 2 symbols">
+    </div>
+  </div>
+  <div class="form-group row">
+    <label for="lastName" class="col-sm-2 col-form-label">Your last name*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "lastName" class="form-control" id="lastName" placeholder="min 3 symbols">
+    </div>
+  </div>
+    <div class="form-group row">
+    <label for="middleName" class="col-sm-2 col-form-label">Your middle name*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "middleName" class="form-control" id="middleName" placeholder="min 3 symbols">
+    </div>
+  </div>
+        <div class="form-group row">
+    <label for="email" class="col-sm-2 col-form-label">email*</label>
+    <div class="col-sm-10">
+      <input type="email" name = "email" class="form-control" id="email" placeholder="johndoe@google.com">
+    </div>
+  </div>
+      <div class="form-group row">
+    <label for="salary" class="col-sm-2 col-form-label">Salary*</label>
+    <div class="col-sm-10">
+      <input type="number" name = "salary" class="form-control" id="salary" placeholder="от 20 000 до 10 0000">
+    </div>
+  </div>
+  <div class="form-group row">
+    <div class="col-sm-10">
+      <button type="submit" class="btn btn-primary">Register</button>
+    </div>
+  </div>
+</form>
+```
+Во вью ```frontend/views/employee/update.php```
+```php
+if($model->hasErrors() ){
+  $errors = $model->getErrors(); 
+
+  foreach($errors as $error):
+  foreach($error as $item):
+    echo $item.'</br>'; 
+  endforeach; 
+endforeach; 
+}
+?>
+<h3>Update employee</h3>
+<form method = "POST">
+  <div class="form-group row">
+    <label for="firstName" class="col-sm-2 col-form-label">Your first name*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "firstName" class="form-control" id="firstName" placeholder="min 2 symbols">
+    </div>
+  </div>
+  <div class="form-group row">
+    <label for="lastName" class="col-sm-2 col-form-label">Your last name</label>
+    <div class="col-sm-10">
+      <input type="text" name = "lastName" class="form-control" id="lastName" placeholder="min 3 symbols">
+    </div>
+  </div>
+    <div class="form-group row">
+    <label for="middleName" class="col-sm-2 col-form-label">Your middle name</label>
+    <div class="col-sm-10">
+      <input type="text" name = "middleName" class="form-control" id="middleName" placeholder="min 3 symbols">
+    </div>
+  </div>
+      <div class="form-group row">
+    <label for="salary" class="col-sm-2 col-form-label">Salary</label>
+    <div class="col-sm-10">
+      <input type="number" name = "salary" class="form-control" id="salary" placeholder="от 20 000 до 10 0000">
+    </div>
+  </div>
+  <div class="form-group row">
+    <div class="col-sm-10">
+      <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+  </div>
+</form>
+```
