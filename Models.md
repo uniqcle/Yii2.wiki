@@ -211,4 +211,6 @@ if( Yii::$app->session->hasFlash('subscribeStatus') ){
   </div>
 </form>
 ```
+ * [Core Validators](https://yiiframework.com.ua/ru/doc/guide/2/tutorial-core-validators/)
+
 ### Scenarios()
