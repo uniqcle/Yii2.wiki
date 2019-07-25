@@ -39,7 +39,8 @@ class AliasController extends Controller
     ],
     'params' => $params,
     'aliases' => [
-         '@files' => '/var/www/project/upload/files'    
+         '@files' => '/var/www/project/upload/files',
+         '@photos' => '@files/photos'    
      ]
 ```
 
