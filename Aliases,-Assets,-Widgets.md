@@ -54,5 +54,7 @@ echo Yii::getAlias('@webroot');  # /var/www/project/frontend/web
 echo Yii::getAlias('@web');      //не работает
 ```
 
-### Документация 
+Документация 
  * [Псевдонимы](https://yiiframework.com.ua/ru/doc/guide/2/concept-aliases/)
+
+### Assets
