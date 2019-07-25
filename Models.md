@@ -273,6 +273,8 @@ class EmployeeController extends Controller
 		]);
 	}
 
+	
+
 	//Обновление информации по сотруднику
 	public function actionUpdate(){
 
@@ -318,12 +320,17 @@ class Employee extends Model
 	public $middleName; 
 	public $salary; 
 	public $email; 
+	public $bday; 
+	public $startday; 
+	public $city; 
+	public $position; 
+	public $idcode; 
 
 	//Возвращает массив, в котором перечислены сценарии и атрибуты, которые в них используются
 	public function scenarios(){
 
 		return [
-			self::SCENARIO_EMPLOYEE_REGISTER => ['firstName', 'lastName', 'middleName', 'salary', 'email'], 
+			self::SCENARIO_EMPLOYEE_REGISTER => ['firstName', 'lastName', 'middleName', 'salary', 'email', 'bday', 'startday', 'city', 'position', 'idcode'], 
 			self::SCENARIO_EMPLOYEE_UPDATE => ['firstName', 'lastName', 'middleName', 'salary']
 		]; 
 	}
@@ -332,17 +339,20 @@ class Employee extends Model
 
 		return [
 			[['email'], 'email'], 
-			[['firstName', 'lastName', 'salary', 'email'], 'required'],
+			[['firstName', 'lastName', 'salary', 'email', 'startday', 'position', 'idcode'], 'required'],
 			['firstName', 'string', 'min' => 2], 
 			[['lastName', 'middleName'], 'string', 'min' => 3], 
 			[['salary'], 'number', 'min' => 20000, 'max' => 100000], 
+			[['bday', 'startday'], 'date', 'format' => 'php:Y-m-d'],
 			['middleName', 'required', 'on' => self::SCENARIO_EMPLOYEE_UPDATE]
 		]; 
 	}
 
 	public function register(){
 
-		return true; 
+		$sql = "INSERT INTO employee (id, firstName, lastName, middleName, salary, email, bday, startday, city, position, idcode ) VALUES (null, '{$this->firstName}', '{$this->lastName}', '{$this->middleName}', '{$this->salary}', '{$this->email}', '{$this->bday}', '{$this->startday}', '{$this->city}', '{$this->position}', '{$this->idcode}'); ";
+
+		return Yii::$app->db->createCommand($sql)->execute(); 
 	}
 
 	public function update(){
@@ -359,14 +369,19 @@ if( $model->hasErrors() ){
 //Если валидация не прошла. В модель записываются ошибки валидации
 //Эти ошибки можно вызвать методом getErrors() это массив
 $errors = $model->getErrors(); 
+
 foreach($errors as $error):
   foreach($error as $item):
     echo $item.'</br>'; 
   endforeach; 
 endforeach; 
+
 }
+
 ?>
+
 <h3>Register employee</h3>
+
 <form method = "POST">
   <div class="form-group row">
     <label for="firstName" class="col-sm-2 col-form-label">Your first name*</label>
@@ -374,78 +389,80 @@ endforeach;
       <input type="text" name = "firstName" class="form-control" id="firstName" placeholder="min 2 symbols">
     </div>
   </div>
+
   <div class="form-group row">
     <label for="lastName" class="col-sm-2 col-form-label">Your last name*</label>
     <div class="col-sm-10">
       <input type="text" name = "lastName" class="form-control" id="lastName" placeholder="min 3 symbols">
     </div>
   </div>
+
     <div class="form-group row">
     <label for="middleName" class="col-sm-2 col-form-label">Your middle name*</label>
     <div class="col-sm-10">
       <input type="text" name = "middleName" class="form-control" id="middleName" placeholder="min 3 symbols">
     </div>
   </div>
+
         <div class="form-group row">
     <label for="email" class="col-sm-2 col-form-label">email*</label>
     <div class="col-sm-10">
       <input type="email" name = "email" class="form-control" id="email" placeholder="johndoe@google.com">
     </div>
   </div>
+
       <div class="form-group row">
     <label for="salary" class="col-sm-2 col-form-label">Salary*</label>
     <div class="col-sm-10">
       <input type="number" name = "salary" class="form-control" id="salary" placeholder="от 20 000 до 10 0000">
     </div>
   </div>
+
+        <div class="form-group row">
+    <label for="salary" class="col-sm-2 col-form-label">Start Day*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "startday" class="form-control" id="salary" placeholder="2019-03-28">
+    </div>
+  </div>
+
+          <div class="form-group row">
+    <label for="bday" class="col-sm-2 col-form-label">Birth Day *</label>
+    <div class="col-sm-10">
+      <input type="text" name = "bday" class="form-control" id="bday" placeholder="1984-05-27">
+    </div>
+  </div>
+
+<div class="form-group row">
+  <label for="city" class="col-sm-2 col-form-label">City </label>
+  <div class="col-sm-10">
+  <select class="form-control" name="city" id="city">
+    <option>Выбрать город</option>
+    <option value = "1">Москва</option>
+    <option value = "2">Новосибирск</option>
+    <option value = "3">Барнаул</option>
+    <option value = "4">Омск</option>
+  </select>
+  </div>
+</div>
+
+          <div class="form-group row">
+    <label for="position" class="col-sm-2 col-form-label">Position*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "position" class="form-control" id="position" placeholder="manager">
+    </div>
+  </div>
+
+           <div class="form-group row">
+    <label for="position" class="col-sm-2 col-form-label">ID Code*</label>
+    <div class="col-sm-10">
+      <input type="text" name = "idcode" class="form-control" id="idcode" placeholder="74532">
+    </div>
+  </div>
+
+    
   <div class="form-group row">
     <div class="col-sm-10">
       <button type="submit" class="btn btn-primary">Register</button>
-    </div>
-  </div>
-</form>
-```
-Во вью ```frontend/views/employee/update.php```
-```php
-if($model->hasErrors() ){
-  $errors = $model->getErrors(); 
-
-  foreach($errors as $error):
-  foreach($error as $item):
-    echo $item.'</br>'; 
-  endforeach; 
-endforeach; 
-}
-?>
-<h3>Update employee</h3>
-<form method = "POST">
-  <div class="form-group row">
-    <label for="firstName" class="col-sm-2 col-form-label">Your first name*</label>
-    <div class="col-sm-10">
-      <input type="text" name = "firstName" class="form-control" id="firstName" placeholder="min 2 symbols">
-    </div>
-  </div>
-  <div class="form-group row">
-    <label for="lastName" class="col-sm-2 col-form-label">Your last name</label>
-    <div class="col-sm-10">
-      <input type="text" name = "lastName" class="form-control" id="lastName" placeholder="min 3 symbols">
-    </div>
-  </div>
-    <div class="form-group row">
-    <label for="middleName" class="col-sm-2 col-form-label">Your middle name</label>
-    <div class="col-sm-10">
-      <input type="text" name = "middleName" class="form-control" id="middleName" placeholder="min 3 symbols">
-    </div>
-  </div>
-      <div class="form-group row">
-    <label for="salary" class="col-sm-2 col-form-label">Salary</label>
-    <div class="col-sm-10">
-      <input type="number" name = "salary" class="form-control" id="salary" placeholder="от 20 000 до 10 0000">
-    </div>
-  </div>
-  <div class="form-group row">
-    <div class="col-sm-10">
-      <button type="submit" class="btn btn-primary">Update</button>
     </div>
   </div>
 </form>
