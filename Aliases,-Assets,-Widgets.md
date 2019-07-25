@@ -44,5 +44,15 @@ class AliasController extends Controller
      ]
 ```
 
+Заранее определенные псевдонимы
+```php
+echo Yii::getAlias('@app');      # /var/www/project/frontend
+echo Yii::getAlias('@yii');      # /var/www/project/vendor/yiisoft/yii2
+echo Yii::getAlias('@runtime');  # /var/www/project/frontend/runtime
+echo Yii::getAlias('@vendor');   # /var/www/project/vendor
+echo Yii::getAlias('@webroot');  # /var/www/project/frontend/web
+echo Yii::getAlias('@web');      //не работает
+```
+
 ### Документация 
  * [Псевдонимы](https://yiiframework.com.ua/ru/doc/guide/2/concept-aliases/)
