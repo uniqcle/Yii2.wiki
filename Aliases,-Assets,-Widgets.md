@@ -58,3 +58,4 @@ echo Yii::getAlias('@web');      //не работает
  * [Псевдонимы](https://yiiframework.com.ua/ru/doc/guide/2/concept-aliases/)
 
 ### Assets
+Файл, кот. может подключаться в веб-странице
