@@ -77,10 +77,10 @@ class GalleryController extends Controller
 ```
 Временно отключаем debugger в ```frontend/config/main-local.php``` чтоб не выводились лишние скрипты
 ```php
-$config['bootstrap'][] = 'debug';
+    /*$config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
         'class' => 'yii\debug\Module',
-    ];
+    ];*/
 ```
 Создаем вью ```frontend/views/gallery/index.php```
 ```php
