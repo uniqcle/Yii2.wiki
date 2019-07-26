@@ -82,6 +82,22 @@ class GalleryController extends Controller
         'class' => 'yii\debug\Module',
     ];*/
 ```
+Отключаем некоторые ассеты, кот. по умолчани. В секцию ```components``` в файле ```frontend/config/main.php``` вставляем
+```php
+        'assetManager' => [
+            'bundles' => [
+                'yii\web\JqueryAsset' => [
+                    'js'=>[]
+                ],
+                'yii\web\YiiAsset' => [
+                    'js'=>[]
+                ],
+                'yii\bootstrap\BootstrapPluginAsset' => [
+                    'js'=>[]
+                ],
+            ],
+        ],
+```
 Создаем вью ```frontend/views/gallery/index.php```
 ```php
 <h1>Gallery</h1>
