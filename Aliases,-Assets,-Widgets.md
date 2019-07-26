@@ -82,7 +82,7 @@ class GalleryController extends Controller
         'class' => 'yii\debug\Module',
     ];*/
 ```
-Отключаем некоторые ассеты, кот. по умолчани. В секцию ```components``` в файле ```frontend/config/main.php``` вставляем
+Отключаем некоторые ассеты, кот. по умолчанию. Отключаем js-файлы, в некот. определенных пакетах. В секцию ```components``` в файле ```frontend/config/main.php``` вставляем
 ```php
         'assetManager' => [
             'bundles' => [
