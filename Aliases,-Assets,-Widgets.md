@@ -59,3 +59,76 @@ echo Yii::getAlias('@web');      //не работает
 
 ### Assets
 Файл, кот. может подключаться в веб-странице
+Создаем новый контроллер ```frontend/controllers/GalleryController.php```
+```php
+namespace frontend\controllers; 
+
+use yii\web\Controller; 
+
+class GalleryController extends Controller 
+{
+
+	public function actionIndex(){
+
+		return $this->render('index'); 
+
+    }
+}
+```
+Временно отключаем debugger в ```frontend/config/main-local.php``` чтоб не выводились лишние скрипты
+```php
+$config['bootstrap'][] = 'debug';
+    $config['modules']['debug'] = [
+        'class' => 'yii\debug\Module',
+    ];
+```
+Создаем вью ```frontend/views/gallery/index.php```
+```php
+<h1>Gallery</h1>
+
+<div class="portfolioFilter">
+
+	<a href="#" data-filter="*" class="current">All Categories</a>
+	<a href="#" data-filter=".people">People</a>
+	<a href="#" data-filter=".places">Places</a>
+	<a href="#" data-filter=".food">Food</a>
+	<a href="#" data-filter=".objects">Objects</a>
+
+</div>
+
+<div class="portfolioContainer">
+
+	<div class="objects">
+		<img src="/files/photos/watch.jpg" alt="image">
+	</div>
+	
+	<div class="people places">
+		<img src="/files/photos/surf.jpg" alt="image">
+	</div>	
+
+	<div class="food">
+		<img src="/files/photos/burger.jpg" alt="image">
+	</div>
+	
+	<div class="people places">
+		<img src="/files/photos/subway.jpg" alt="image">
+	</div>
+
+	<div class="places objects">
+		<img src="/files/photos/trees.jpg" alt="image">
+	</div>
+
+	<div class="people food objects">
+		<img src="/files/photos/coffee.jpg" alt="image">
+	</div>
+
+	<div class="food objects">
+		<img src="/files/photos/wine.jpg" alt="image">
+	</div>	
+	
+	<div class="food">
+		<img src="/files/photos/salad.jpg" alt="image">
+	</div>	
+	
+</div>
+```
