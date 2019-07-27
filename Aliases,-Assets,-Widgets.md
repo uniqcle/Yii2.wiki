@@ -217,32 +217,8 @@ class GalleryAsset extends AssetBundle
 }
 ```
 Выносим скрипт инициализации в отдельный файл ```frontend/web/js/gallery/script.js```
-```php
-$(window).load(function(){
-    var $container = $('.portfolioContainer');
-    $container.isotope({
-        filter: '*',
-        animationOptions: {
-            duration: 750,
-            easing: 'linear',
-            queue: false
-        }
-    });
- 
-    $('.portfolioFilter a').click(function(){
-        $('.portfolioFilter .current').removeClass('current');
-        $(this).addClass('current');
- 
-        var selector = $(this).attr('data-filter');
-        $container.isotope({
-            filter: selector,
-            animationOptions: {
-                duration: 750,
-                easing: 'linear',
-                queue: false
-            }
-         });
-         return false;
-    }); 
-});
-```
+
+> Если галерея работает только с определенной версией jquery (которая идет в комплекте), в таком случае отключить загрузку предустановленной jquery из папки vendor, чтобы избежать дублирования. 
+1. Отрубаем в конкретном экшене загружаемый по умолчанию скрипт: 
+```Yii::$app->assetManager->bundles = [ 'yii\web\JqueryAsset' => false ];```
+2. Во вьюхе подключаем нужную версию: ```$this->registerJsFile('@web/js/jquery-latest.js');```
