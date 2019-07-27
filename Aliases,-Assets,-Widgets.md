@@ -220,5 +220,8 @@ class GalleryAsset extends AssetBundle
 
 > Если галерея работает только с определенной версией jquery (которая идет в комплекте), в таком случае отключить загрузку предустановленной jquery из папки vendor, чтобы избежать дублирования. 
 1. Отрубаем в конкретном экшене загружаемый по умолчанию скрипт: 
+
 ```Yii::$app->assetManager->bundles = [ 'yii\web\JqueryAsset' => false ];```
-2. Во вьюхе подключаем нужную версию: ```$this->registerJsFile('@web/js/jquery-latest.js');```
+2. Во вьюхе подключаем нужную версию: 
+
+```$this->registerJsFile('@web/js/jquery-latest.js');```
