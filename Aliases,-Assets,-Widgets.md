@@ -59,6 +59,9 @@ echo Yii::getAlias('@web');      //не работает
 
 ### Assets
 Файл, кот. может подключаться в веб-странице
+
+#### 1. Подключение стилей и скриптов прям на странице
+
 Создаем новый контроллер ```frontend/controllers/GalleryController.php```
 ```php
 namespace frontend\controllers; 
