@@ -64,7 +64,7 @@ echo Yii::getAlias('@web');      //не работает
 ### Assets
 Файл, кот. может подключаться в веб-странице
 
-#### 1 способ. Подключение стилей и скриптов прям на странице.
+#### 1 Connecting styles and scripts right on the page
 (Так делать не рекомендуется)
 
 Создаем новый контроллер ```frontend/controllers/GalleryController.php```
@@ -199,7 +199,7 @@ $(window).load(function(){
             ],
         ],
 ```
-#### 2 способ. Комплект ресурсов
+#### 2 Asset Bundles
 Это класс, кот. подключает необходимые js и css файлы. Расширяется от ```yii\web\AssetBundle```
 
 Помещаем файлы ```jquery.js``` и ```jquery.isotope.js``` в ```frontend/web/js/```
