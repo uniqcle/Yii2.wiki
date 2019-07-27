@@ -324,21 +324,45 @@ $this->registerJsFile('@web/js/gallery/script.js', [
 
 Добавляем папку ```frontend/widgets/newsList```, где ```newsList``` имя виджета. 
 
-Создаем widget ```frontend/widgets/newsList/newsList.php```
+Создаем класс widget ```frontend/widgets/newsList/newsList.php```
 ```php
 namespace frontend\widgets\newsList; 
 
+use Yii; 
 use yii\base\Widget; 
+use frontend\models\News; 
 
 class newsList extends Widget 
 {
 
 	public function run(){
-		echo 'test widget'; 
+
+	 $maxNewsInList = Yii::$app->params['maxNewsInList'];
+
+         $listNews = News::getNewsList($maxNewsInList);
+
+        return $this->render('block', [
+            'listNews' => $listNews
+        ]);
 	}
 }
 ```
-Во вью подключаем виджет ```use frontend\widgets\newsList\newsList;``` и выводим ```<?php echo newsList::widget(); ?>```
+Создаем вью виджета ```frontend\widgets\newsList\views\block.php```
+```php
+<?php foreach($listNews as $newsItem): ?>
+    <h2>
+        <a href = "<?php echo Yii::$app->urlManager->createUrl(['news/view', 'id' => $newsItem['id']]); ?>"> 
+        <?=$newsItem['title']; ?> 
+    </a> 
+    </h2>
+    <p><?=$newsItem['content']; ?></p>
+<?php endforeach; ?>
+```
+
+Во вью 
+подключаем виджет ```use frontend\widgets\newsList\newsList;``` 
+
+выводим ```<?php echo newsList::widget(); ?>```
 ```php
 use yii\helpers\Html;
 
