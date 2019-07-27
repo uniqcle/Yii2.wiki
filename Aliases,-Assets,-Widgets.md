@@ -335,11 +335,17 @@ use frontend\models\News;
 class newsList extends Widget 
 {
 
+	public $showLimit = null; //кол-во новостей. По-умолч. null
+
 	public function run(){
 
-	 $maxNewsInList = Yii::$app->params['maxNewsInList'];
+		$maxNewsInList = Yii::$app->params['maxNewsInList'];
 
-         $listNews = News::getNewsList($maxNewsInList);
+		if( $this->showLimit ){
+			$maxNewsInList = $this->showLimit; 
+		}
+
+        $listNews = News::getNewsList($maxNewsInList);
 
         return $this->render('block', [
             'listNews' => $listNews
@@ -380,7 +386,7 @@ $this->params['breadcrumbs'][] = $this->title;
 		<div class="col-md-3">
 	        
 	        <!-- Вызов виджета --> 
-	        <?php echo newsList::widget(); ?>
+	        <?php echo newsList::widget(['showLimit' => 3]); ?>
 
 		</div>
 	</div>
