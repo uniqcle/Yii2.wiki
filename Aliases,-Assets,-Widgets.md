@@ -322,4 +322,6 @@ $this->registerJsFile('@web/js/gallery/script.js', [
 ```
 ### Widgets
 
-Добавляем папку ```frontend/widgets```
+Добавляем папку ```frontend/widgets/newsList```, где ```newsList``` имя виджета. 
+
+
