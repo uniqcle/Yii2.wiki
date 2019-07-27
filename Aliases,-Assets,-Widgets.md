@@ -200,4 +200,49 @@ $(window).load(function(){
 
 Опишем свой комплект ресурсов в классе ```frontend/assets/GalleryAsset.php```
 ```php
+namespace frontend\assets; 
+
+use yii\web\AssetBundle; 
+
+class GalleryAsset extends AssetBundle
+{
+	//Указываем какие ресурсы нужно подключать на страницу
+	public $css = [
+		'css/style.css'
+	]; 
+
+	public $js = [
+		'js/jquery.isotope.js'
+	];
+}
+```
+Выносим скрипт инициализации в отдельный файл ```frontend/web/js/gallery/script.js```
+```php
+$(window).load(function(){
+    var $container = $('.portfolioContainer');
+    $container.isotope({
+        filter: '*',
+        animationOptions: {
+            duration: 750,
+            easing: 'linear',
+            queue: false
+        }
+    });
+ 
+    $('.portfolioFilter a').click(function(){
+        $('.portfolioFilter .current').removeClass('current');
+        $(this).addClass('current');
+ 
+        var selector = $(this).attr('data-filter');
+        $container.isotope({
+            filter: selector,
+            animationOptions: {
+                duration: 750,
+                easing: 'linear',
+                queue: false
+            }
+         });
+         return false;
+    }); 
+});
 ```
