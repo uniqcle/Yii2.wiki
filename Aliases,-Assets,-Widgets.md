@@ -222,6 +222,7 @@ class GalleryAsset extends AssetBundle
 1. Отрубаем в конкретном экшене загружаемый по умолчанию скрипт: 
 
 ```Yii::$app->assetManager->bundles = [ 'yii\web\JqueryAsset' => false ];```
+
 2. Во вьюхе подключаем нужную версию: 
 
 ```$this->registerJsFile('@web/js/jquery-latest.js');```
