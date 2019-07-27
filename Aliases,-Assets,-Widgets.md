@@ -82,24 +82,18 @@ class GalleryController extends Controller
         'class' => 'yii\debug\Module',
     ];*/
 ```
-Отключаем некоторые ассеты, кот. по умолчанию. Отключаем js-файлы, в некот. определенных пакетах. В секцию ```components``` в файле ```frontend/config/main.php``` вставляем
-```php
-        'assetManager' => [
-            'bundles' => [
-                'yii\web\JqueryAsset' => [
-                    'js'=>[]
-                ],
-                'yii\web\YiiAsset' => [
-                    'js'=>[]
-                ],
-                'yii\bootstrap\BootstrapPluginAsset' => [
-                    'js'=>[]
-                ],
-            ],
-        ],
-```
 Создаем вью ```frontend/views/gallery/index.php```
+
+Добавляем css-стили ```frontend/web/css/style.css```
+
+Добавляем js-скрипты (jquery и isotope) ```frontend/web/js/jquery.js``` и ```frontend/web/js/jquery.isotope.js```
+
+А также скрипт инициализации в конец файла view
 ```php
+<link rel="stylesheet" href="/css/style.css">
+<script src = "/js/jquery.js"></script>
+<script src = "/js/jquery.isotope.js"></script>
+
 <h1>Gallery</h1>
 
 <div class="portfolioFilter">
@@ -115,36 +109,85 @@ class GalleryController extends Controller
 <div class="portfolioContainer">
 
 	<div class="objects">
-		<img src="/files/photos/watch.jpg" alt="image">
+		<img src="/upload/photos/isotope/watch.jpg" alt="image">
 	</div>
 	
 	<div class="people places">
-		<img src="/files/photos/surf.jpg" alt="image">
+		<img src="/upload/photos/isotope/surf.jpg" alt="image">
 	</div>	
 
 	<div class="food">
-		<img src="/files/photos/burger.jpg" alt="image">
+		<img src="/upload/photos/isotope/burger.jpg" alt="image">
 	</div>
 	
 	<div class="people places">
-		<img src="/files/photos/subway.jpg" alt="image">
+		<img src="/upload/photos/isotope/subway.jpg" alt="image">
 	</div>
 
 	<div class="places objects">
-		<img src="/files/photos/trees.jpg" alt="image">
+		<img src="/upload/photos/isotope/trees.jpg" alt="image">
 	</div>
 
 	<div class="people food objects">
-		<img src="/files/photos/coffee.jpg" alt="image">
+		<img src="/upload/photos/isotope/coffee.jpg" alt="image">
 	</div>
 
 	<div class="food objects">
-		<img src="/files/photos/wine.jpg" alt="image">
+		<img src="/upload/photos/isotope/wine.jpg" alt="image">
 	</div>	
 	
 	<div class="food">
-		<img src="/files/photos/salad.jpg" alt="image">
+		<img src="/upload/photos/isotope/salad.jpg" alt="image">
 	</div>	
 	
 </div>
+
+
+<script type="text/javascript">
+
+$(window).load(function(){
+    var $container = $('.portfolioContainer');
+    $container.isotope({
+        filter: '*',
+        animationOptions: {
+            duration: 750,
+            easing: 'linear',
+            queue: false
+        }
+    });
+ 
+    $('.portfolioFilter a').click(function(){
+        $('.portfolioFilter .current').removeClass('current');
+        $(this).addClass('current');
+ 
+        var selector = $(this).attr('data-filter');
+        $container.isotope({
+            filter: selector,
+            animationOptions: {
+                duration: 750,
+                easing: 'linear',
+                queue: false
+            }
+         });
+         return false;
+    }); 
+});
+
+</script>
+```
+Отключаем некоторые ассеты, кот. по умолчанию. Отключаем js-файлы, в некот. определенных пакетах. В секцию ```components``` в файле ```frontend/config/main.php``` вставляем
+```php
+        'assetManager' => [
+            'bundles' => [
+                'yii\web\JqueryAsset' => [
+                    'js'=>[]
+                ],
+                'yii\web\YiiAsset' => [
+                    'js'=>[]
+                ],
+                'yii\bootstrap\BootstrapPluginAsset' => [
+                    'js'=>[]
+                ],
+            ],
+        ],
 ```
