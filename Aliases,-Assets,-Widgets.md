@@ -319,3 +319,4 @@ $this->registerJsFile('@web/js/gallery/script.js', [
 	
 </div>
 ```
+### Widgets
