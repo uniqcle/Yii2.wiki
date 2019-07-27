@@ -368,7 +368,7 @@ class newsList extends Widget
 Во вью 
 подключаем виджет ```use frontend\widgets\newsList\newsList;``` 
 
-выводим ```<?php echo newsList::widget(); ?>```
+выводим с параметрами ```<?php echo newsList::widget(['showLimit' => 3]); ?>```
 ```php
 use yii\helpers\Html;
 
