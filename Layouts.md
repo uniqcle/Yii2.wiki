@@ -19,3 +19,9 @@ $content = strtr($content, 'o', 'O');
 
 echo $content; 
 ```
+### Метки
+```php
+PH_HEAD
+PH_BODY_BEGIN
+PH_BODY_END
+```
