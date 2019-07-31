@@ -143,6 +143,15 @@ $this->params['breadcrumbs'] = [
 </div>
 ```
 
+### Изменение шаблона для всего сайта
+Изменение происходит в ```frontend/config/main.php```
+```php
+...
+    'layout' => 'basic',
+    'components' => [
+...
+```
+
 ### Буферизация вывода 
 ```php
 ob_start();
