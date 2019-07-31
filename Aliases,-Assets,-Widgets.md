@@ -320,6 +320,40 @@ $this->registerJsFile('@web/js/gallery/script.js', [
 	
 </div>
 ```
+Подключаем скрипты из Assets в необходимом месте с помощью меток
+#### Метки
+```php
+PH_HEAD
+PH_BODY_BEGIN
+PH_BODY_END
+```
+Опции подключения скриптов по меткам
+```php
+namespace frontend\assets; 
+
+use yii\web\AssetBundle; 
+
+class GalleryAsset extends AssetBundle
+{
+	//Указываем какие ресурсы нужно подключать на страницу
+	public $css = [
+		'css/style.css'
+	]; 
+
+	public $js = [
+		'js/jquery.js',
+		'js/jquery.isotope.js', 
+	];
+
+	public $depends = [
+		//className
+	]; 
+
+	public $jsOptions = [
+		'position' => View::POS_HEAD, //View::POS_END, View::POS_BEGIN
+	];  
+}
+```
 ### Widgets
 
 Добавляем папку ```frontend/widgets/newsList```, где ```newsList``` имя виджета. 
