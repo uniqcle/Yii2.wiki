@@ -1,11 +1,28 @@
 Шаблоны - это часть представления, отвечающие за общие детали страницы. 
-### Изменение шаблона для всего сайта
-Изменение происходит в ```frontend/config/main.php```
+### Change Layout
+Если глобально изменение происходит в ```frontend/config/main.php```
 ```php
 ...
     'layout' => 'basic', //Глобальный способ установки шаблона
     'components' => [
 ...
+```
+Если ставим для каждого контроллера, то добавляем публичное свойства ```pubic $layout = 'basic'``
+```php
+namespace frontend\controllers;
+
+use Yii;
+use frontend\controllers\AppController;
+
+class UserController extends AppController
+{
+    public $layout = 'basic'; 
+
+    public function actionIndex(){
+        $test = 'test';
+        return $this->render('index', compact('test') );
+    }
+}
 ```
 
 Основной шаблон ```frontend/views/layouts/main.php```
