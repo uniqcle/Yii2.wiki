@@ -24,6 +24,9 @@ class UserController extends AppController
     }
 }
 ```
+Если для отдельной страницы/action'a
+```php
+```
 
 Основной шаблон ```frontend/views/layouts/main.php```
 ```php
