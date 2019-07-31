@@ -1,11 +1,47 @@
 ### HTML
 Используется для формирования тегов. 
-
- ``` Html::a('', []); ```
 ```php
-...
-use yii\helpers\Html;
-...
-<li role="presentation"><?php echo Html::a('Статья', ['site/index']); ?> </li>
-...
+use yii\helpers\Html; 
+
+//tag() Для формирования парных тегов
+echo Html::tag('p', Html::encode('Lorem ipsum dolor sit amet'), ['class' => 'username']);   
+
+echo Html::beginTag('p');
+echo 'Lorem ipsum dolor sit amet'; 
+echo Html::endTag('p');
+
+//Ссылка
+echo Html::a('Статья', ['site/index']); 
+
+$items = [
+	'1' => 'Novosibirsk', 
+	'2' => 'Barnaul', 
+	'3' => 'Slavgorod', 
+	'4' => 'Omsk'
+]; 
+
+//dropDownList() Выпадающий список
+echo Html::dropDownList('citiesDropDown', null, $items, [
+	        'prompt' => 'Select an item',
+	        'class' => 'test'
+    	]
+    );
+
+//radioList() radio buttons
+echo Html::radioList('citiesRadio', 2, $items, [
+	        'class' => 'test'
+    	]);
+
+//checkboxList()
+echo Html::checkboxList('citiesCheckBox', [], $items); 
+
+//Подключение изображений к сайту
+echo Html::img('/upload/photos/isotope/burger.jpg', ['alt' => 'Изображение']);
+
+//Экранирование пользовательского вывода
+$content = "<script>alert('test');</script>";
+
+echo Html::encode( $content );
 ```
+### ArrayHelper
+Позволяет работать с массивами
