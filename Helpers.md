@@ -55,6 +55,17 @@ use yii\helpers\Html;
 $emails = ArrayHelper::getColumn($employeeList, 'email');
 
 //Обработка массива emails...
+/*
+Array
+(
+    [0] => uniqcle@yandex.ru
+    [1] => it@sibagrotrade.ru
+    [2] => ericlbn27@gmail.com
+    [3] => develop2207.nsk@gmail.com
+    [4] => it@sibagrotrade.ru
+    [5] => it@sibagrotrade.ru
+)
+*/
 
 //Где id - ключ, email - значение. В качестве ключей определенной поле из выборки. 
 $dataList = ArrayHelper::map($employeeList, 'id', 'email');
