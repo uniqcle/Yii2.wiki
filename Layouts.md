@@ -7,7 +7,7 @@
     'components' => [
 ...
 ```
-Если ставим для каждого контроллера, то добавляем публичное свойства ```pubic $layout = 'basic'``
+Если ставим для всего контроллера, то добавляем публичное свойства ``` pubic $layout = 'basic' ```
 ```php
 namespace frontend\controllers;
 
