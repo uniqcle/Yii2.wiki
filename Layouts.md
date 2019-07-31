@@ -147,7 +147,7 @@ $this->params['breadcrumbs'] = [
 Изменение происходит в ```frontend/config/main.php```
 ```php
 ...
-    'layout' => 'basic',
+    'layout' => 'basic', //Глобальный способ установки шаблона
     'components' => [
 ...
 ```
