@@ -24,8 +24,29 @@ class UserController extends AppController
     }
 }
 ```
-Если для отдельной страницы/action'a
+Если для отдельной страницы/action'a  ``` $this-layout = 'basic'; ```
 ```php
+namespace frontend\controllers;
+
+use Yii;
+use frontend\controllers\AppController;
+
+class UserController extends AppController
+{
+    //Для всего контроллера
+    //public $layout = 'basic';
+
+    public function actionIndex(){
+        $test = 'test';
+        return $this->render('index', compact('test') );
+    }
+
+    public function actionShow(){
+        //Для action'a
+        $this->layout = 'basic';
+        return $this->render('show');
+}
+}
 ```
 
 Основной шаблон ```frontend/views/layouts/main.php```
