@@ -1,13 +1,15 @@
 Шаблоны - это часть представления, отвечающие за общие детали страницы. 
 ### Change Layout
-Если глобально изменение происходит в ```frontend/config/main.php```
+#### Глобально для всего сайта
+ ```frontend/config/main.php```
 ```php
 ...
     'layout' => 'basic', //Глобальный способ установки шаблона
     'components' => [
 ...
 ```
-Если ставим для всего контроллера, то добавляем публичное свойства ``` pubic $layout = 'basic' ```
+#### Для всего раздела/контроллера
+добавляем публичное свойства для класса controller ``` pubic $layout = 'basic' ```
 ```php
 namespace frontend\controllers;
 
@@ -24,7 +26,8 @@ class UserController extends AppController
     }
 }
 ```
-Если для отдельной страницы/action'a  ``` $this-layout = 'basic'; ```
+#### Для отдельной страницы/action'a  
+В методе назначает свойство ``` $this->layout = 'basic'; ```
 ```php
 namespace frontend\controllers;
 
