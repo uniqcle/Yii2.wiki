@@ -16,6 +16,7 @@
   - [Traits](https://github.com/uniqcle/Yii2/wiki/Traits)
   - [Aliases, Assets, Widgets](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets)
   - [Layouts](https://github.com/uniqcle/Yii2/wiki/Layouts)
+  - [Helpers](https://github.com/uniqcle/Yii2/wiki/Helpers)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
 * Tasks
