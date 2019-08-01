@@ -219,19 +219,10 @@ echo $content;
 Если необходимо в определенном View вывести определенный код, то добавляем этот код в View
 ```php
 ...
-        <?= Alert::widget() ?>
-
-        <?php //debug($this->blocks); ?>
-
-        <?php
-
-            if( isset($this->blocks['block1'])){
-                echo $this->blocks['block1'];
-            }
-
-        ?>
-
-        <?= $content ?>
+<?php $this->beginBlock('block1'); ?>
+  <h3>Заголовк страницы</h3>
+  <p>Какой-то текст...</p>
+<?php $this->endBlock(); ?>
 ...
 ```
 А затем в Layout 
