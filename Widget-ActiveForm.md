@@ -26,20 +26,20 @@ endforeach;
 
     <?php echo $form->field($model, 'lastName'); ?>
 
-    <?php echo $form->field($model, 'middleName'); ?>
+    <?php echo $form->field($model, 'middleName')->passwordInput(); ?>
 
     <?php echo $form->field($model, 'email'); ?>
-    
-    <?php echo $form->field($model, 'salary'); ?>
-    
+
+    <?php echo $form->field($model, 'salary')->hint('Подсказка...'); ?>
+
     <?php echo $form->field($model, 'bday'); ?>
-    
+
     <?php echo $form->field($model, 'startday'); ?>
-    
+
     <?php echo $form->field($model, 'position'); ?>
-    
+
     <?php echo $form->field($model, 'city')->dropDownList($cities); ?>
-    
+
     <?php echo $form->field($model, 'idcode'); ?>
 
     <?php echo Html::submitButton('Отправить', ['class' => 'btn btn-primary']); ?>
