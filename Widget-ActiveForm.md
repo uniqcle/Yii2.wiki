@@ -15,9 +15,7 @@ foreach($errors as $error):
     echo $item.'</br>'; 
   endforeach; 
 endforeach; 
-
 }
-
 ?>
 
 <h3>Register employee</h3>
@@ -30,23 +28,19 @@ endforeach;
 
     <?php echo $form->field($model, 'middleName'); ?>
 
-<?php echo $form->field($model, 'email'); ?>
-
-<?php echo $form->field($model, 'salary'); ?>
-
-<?php echo $form->field($model, 'bday'); ?>
-
-<?php echo $form->field($model, 'startday'); ?>
-
-<?php echo $form->field($model, 'position'); ?>
-
-<?php echo $form->field($model, 'city')->dropDownList([
-        '1' => 'Novosibirsk',
-        '2' => 'Barnaul',
-        '3' => 'Omsk'
-]); ?>
-
-<?php echo $form->field($model, 'idcode'); ?>
+    <?php echo $form->field($model, 'email'); ?>
+    
+    <?php echo $form->field($model, 'salary'); ?>
+    
+    <?php echo $form->field($model, 'bday'); ?>
+    
+    <?php echo $form->field($model, 'startday'); ?>
+    
+    <?php echo $form->field($model, 'position'); ?>
+    
+    <?php echo $form->field($model, 'city')->dropDownList($cities); ?>
+    
+    <?php echo $form->field($model, 'idcode'); ?>
 
     <?php echo Html::submitButton('Отправить', ['class' => 'btn btn-primary']); ?>
 
@@ -58,14 +52,17 @@ namespace frontend\controllers;
 
 use Yii; 
 use yii\web\Controller; 
-use frontend\models\Employee; 
+use frontend\models\Employee;
+use frontend\models\City;
 
 class EmployeeController extends Controller 
 {
-	// Регистрация сотрудника
-	public function actionRegister(){
 
-		$model = new Employee(); 
+    public function actionRegister(){
+
+		$model = new Employee();
+        //Получаем данные городов
+		$cities = City::getCities();
 
 		$model->scenario = Employee::SCENARIO_EMPLOYEE_REGISTER; 
 
@@ -75,11 +72,11 @@ class EmployeeController extends Controller
 		if( Yii::$app->request->isPost ){
 
 		//Безопасное массовое присваивание. Согласно сценариям
-        //1. Вариант
+                //1. Вариант
 		//$model->attributes = $formData['Employee'];
 
-        //2. Вариант
-        $model->load( $formData );
+               //2. Вариант
+               $model->load( $formData );
 
 			if( $model->validate() && $model->register() ){
 
@@ -89,7 +86,8 @@ class EmployeeController extends Controller
 		}
 
 		return $this->render('register', [
-			'model' => $model
+			'model' => $model,
+            'cities' => $cities
 		]);
 	}
 }
@@ -146,17 +144,24 @@ class Employee extends Model
 
 		return Yii::$app->db->createCommand($sql)->execute(); 
 	}
+}
+```
+Получаем данные о городах из модели ``` frontend/models/City.php ```
+```php
+namespace frontend\models;
 
-	public function update(){
+use Yii;
+use yii\helpers\ArrayHelper;
+use yii\base\Model;
 
-		return true; 
-	}
+class City extends Model
+{
+    public static function getCities(){
+        $sql = "SELECT * FROM cities; ";
 
-	public function maxSalary($countEmployees){
+        $result = Yii::$app->db->createCommand( $sql )->queryAll();
 
-		$sql = "SELECT * FROM yii2advanced.employee ORDER BY salary DESC LIMIT $countEmployees; "; 
-
-		return Yii::$app->db->createCommand( $sql )->queryAll();
-	}
+        return ArrayHelper::map( $result , 'id', 'city');
+    }
 }
 ```
