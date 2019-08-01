@@ -87,7 +87,7 @@ class EmployeeController extends Controller
 
 		return $this->render('register', [
 			'model' => $model,
-            'cities' => $cities
+                        'cities' => $cities
 		]);
 	}
 }
