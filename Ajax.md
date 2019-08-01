@@ -1,5 +1,6 @@
 ### registerJs()
 ``` $this->registerJs("", \yii\web\View::POS_LOAD) ```
+
 В контроллере ``` frontend/controllers/UserController.php ```
 ```php
 namespace frontend\controllers;
