@@ -216,3 +216,39 @@ $content = strtr($content, 'o', 'O');
 echo $content; 
 ```
 ### Передача данных из View в Layout
+Если необходимо в определенном View вывести определенный код, то добавляем этот код в View
+```php
+...
+        <?= Alert::widget() ?>
+
+        <?php //debug($this->blocks); ?>
+
+        <?php
+
+            if( isset($this->blocks['block1'])){
+                echo $this->blocks['block1'];
+            }
+
+        ?>
+
+        <?= $content ?>
+...
+```
+А затем в Layout 
+```php
+...
+        <?= Alert::widget() ?>
+
+        <?php //debug($this->blocks); ?>
+
+        <?php
+
+            if( isset($this->blocks['block1'])){
+                echo $this->blocks['block1'];
+            }
+
+        ?>
+
+        <?= $content ?>
+...
+```
