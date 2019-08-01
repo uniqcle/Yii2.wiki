@@ -18,6 +18,7 @@
   - [Layouts](https://github.com/uniqcle/Yii2/wiki/Layouts)
   - [Helpers](https://github.com/uniqcle/Yii2/wiki/Helpers)
   - [Ajax](https://github.com/uniqcle/Yii2/wiki/Ajax)
+  - [Widget ActiveForm](https://github.com/uniqcle/Yii2/wiki/Widget-ActiveForm)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
 * Tasks
