@@ -215,3 +215,4 @@ $content = strtr($content, 'o', 'O');
 
 echo $content; 
 ```
+### Передача данных из View в Layout
