@@ -1,7 +1,6 @@
 > Models реализует логику и работает с данными
 * [Attributes](https://github.com/uniqcle/Yii2/wiki/Models#attributes)
 * [Upload data. Validation](https://github.com/uniqcle/Yii2/wiki/Models#upload-data-validation)
-* [Validators Crib](https://github.com/uniqcle/Yii2/wiki/Models#validators-crib)
 * [Scenarios](https://github.com/uniqcle/Yii2/wiki/Models#scenarios)
 
 Расширяемся от базового класса ```yii\base\Model```
@@ -223,25 +222,6 @@ if( Yii::$app->session->hasFlash('subscribeStatus') ){
   </div>
 </form>
 ```
-
-### Validators Crib
-```php
-['categories', 'each', 'rule' => ['integer']],
-[['placeId'], 'required'],
-[['id'], 'integer'],
-[['description'], 'string'],
-[['rating'], 'in', 'range' => [1, 2, 3]],
-[['someDate'], 'date', 'format' => 'php:Y-m-d'],
-[['somePattern'], 'match', 'pattern' => '/^[a-zA-Z0-9_-]+$/'],
-['endTime', 'compare',
-                'compareAttribute' => 'startTime',
-                'operator' => '>',
-                'message' => Yii::t('validation', 'endtime must be greater than starttime'),
-],
-[['siteAddress'], 'url'],
-[['link'], 'url', 'defaultScheme' => 'http'],  // Validates URL. Prepend scheme if neede
-```
- * [Core Validators](https://yiiframework.com.ua/ru/doc/guide/2/tutorial-core-validators/)
 
 ### Scenarios()
 В контроллере ```frontend/controllers/EmployeeController.php```
