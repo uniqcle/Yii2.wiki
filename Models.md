@@ -153,6 +153,14 @@ class Newsletter extends Model
 {
 	public $email; 
 
+    public function attributeLabels(){
+        return [
+                'name' => 'Ваше имя...',
+                'email' => 'Ваш email: ',
+                'text' => 'Напишите нам здесь...'
+            ];
+     }
+
 	//Правила валидации
 	public function rules(){
 
