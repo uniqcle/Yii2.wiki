@@ -29,7 +29,7 @@
 в контроллере  ```frontend/controllers/DaoController.php ```
 ```php
 namespace frontend\controllers;
-use Yii; 
+use Yii;
 use yii\web\Controller;
 
 class DaoController extends Controller
@@ -60,6 +60,9 @@ class DaoController extends Controller
      # Общее подключение через \yii\db
         $arrResult2 = Yii::$app->db->createCommand($sql);
 
+     # Использование нескольких подключений к разным БД
+        $arrResult2 = Yii::$app->db2->createCommand($sql);
+
        return $this->render('index');
     }
 }
@@ -69,3 +72,24 @@ class DaoController extends Controller
 > Если компонент приложения не зависит от других частей приложения и соединение устанавливается 1 раз. Как в выше случае 
 2. Общее подключение. 
 > Если работа идет централизованно. Если скрипты имеют одну и ту же БД. Выносим в общее подключение - в компонент ``` \yii\db ```
+3. Использование нескольких подключений к разным БД 
+> В файле ``` config/common/main-local.php ```
+```php
+return [
+    'components' => [
+        'db' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=db:3306;dbname=yii2advanced',
+            'username' => 'mysqluser',
+            'password' => 'mysqluser',
+            'charset' => 'utf8',
+        ],
+        'db2' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=db:3306;dbname=yii2basic',
+            'username' => 'user',
+            'password' => 'user',
+            'charset' => 'utf8',
+        ],
+...
+```
