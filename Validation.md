@@ -17,6 +17,21 @@
 ```
 ### Custom Validation Function
 ```php
+...
+    public function rules(){
+
+        return [
+            ['name', 'required'],
+            ['email', 'myRule']
+        ];
+    }
+
+    public function myRule($attr){
+        if(!in_array($this->$attr, ['uniqcle@yandex.ru', 'it@sibagrotrade.com'])){
+            $this->addError($attr, 'Неправильная почта');
+        }
+    }
+...
 ```
 
  * [Core Validators](https://yiiframework.com.ua/ru/doc/guide/2/tutorial-core-validators/)
