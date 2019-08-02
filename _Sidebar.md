@@ -13,6 +13,7 @@
   - [Console Apps](https://github.com/uniqcle/Yii2/wiki/Console-Apps)
   - [Migrations](https://github.com/uniqcle/Yii2/wiki/Migration)
   - [Models](https://github.com/uniqcle/Yii2/wiki/Models)
+  - [Validation](https://github.com/uniqcle/Yii2/wiki/Validation)
   - [Traits](https://github.com/uniqcle/Yii2/wiki/Traits)
   - [Aliases, Assets, Widgets](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets)
   - [Layouts](https://github.com/uniqcle/Yii2/wiki/Layouts)
