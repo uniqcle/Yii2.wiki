@@ -20,6 +20,7 @@
   - [Helpers](https://github.com/uniqcle/Yii2/wiki/Helpers)
   - [Ajax](https://github.com/uniqcle/Yii2/wiki/Ajax)
   - [Widget ActiveForm](https://github.com/uniqcle/Yii2/wiki/Widget-ActiveForm)
+  - [Data Access Objects](https://github.com/uniqcle/Yii2/wiki/Data-access-objects)
   - [ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
 * Tasks
