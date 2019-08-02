@@ -3,3 +3,60 @@
 * Active Record реализация шаблона AR 
 
 Объекты доступа к данным DAO обеспечивают ООП подход для доступа к реляционным БД. Простой и производительный подход, по сравнению с другими способами. 
+
+### 1. Подключение к БД
+с помощью класса ``` yii\db\Connection ```
+```php
+        $db = new \yii\db\Connection([
+            'dsn' => 'mysql:host=db:3306;dbname=yii2advanced',
+            'username' => 'mysqluser',
+            'password' => 'mysqluser',
+            'charset' => 'utf8',
+        ]);
+```
+### 2. Создание команды
+```php
+  $sql = "SELECT * FROM cities; "; 
+  $command = new \yii\db\Command([
+	'db'  => $db,
+	'sql' => $sql
+  ]);
+```
+### 3. Выполнение команды
+```php
+        $arrResults = $command->queryAll();
+```
+в контроллере  ```frontend/controllers/DaoController.php ```
+```php
+namespace frontend\controllers;
+
+use yii\web\Controller;
+
+class DaoController extends Controller
+{
+
+    public function actionIndex(){
+
+        //Подключение к БД
+        $db = new \yii\db\Connection([
+            'dsn' => 'mysql:host=db:3306;dbname=yii2advanced',
+            'username' => 'mysqluser',
+            'password' => 'mysqluser',
+            'charset' => 'utf8',
+        ]);
+
+        //2. Создание команды
+        $sql = "SELECT * FROM cities; ";
+
+        $command = new \yii\db\Command([
+            'db'  => $db,
+            'sql' => $sql
+        ]);
+
+        //3. Выполнение команды
+        $arrResult = $command->queryAll();
+
+       return $this->render('index');
+    }
+}
+```
