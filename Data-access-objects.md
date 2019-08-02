@@ -29,7 +29,7 @@
 в контроллере  ```frontend/controllers/DaoController.php ```
 ```php
 namespace frontend\controllers;
-
+use Yii; 
 use yii\web\Controller;
 
 class DaoController extends Controller
@@ -37,6 +37,7 @@ class DaoController extends Controller
 
     public function actionIndex(){
 
+     # Отдельное подключение
         //Подключение к БД
         $db = new \yii\db\Connection([
             'dsn' => 'mysql:host=db:3306;dbname=yii2advanced',
@@ -55,6 +56,9 @@ class DaoController extends Controller
 
         //3. Выполнение команды
         $arrResult = $command->queryAll();
+
+     # Общее подключение через \yii\db
+        $arrResult2 = Yii::$app->db->createCommand($sql);
 
        return $this->render('index');
     }
