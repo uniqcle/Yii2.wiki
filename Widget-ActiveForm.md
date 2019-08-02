@@ -20,7 +20,12 @@ endforeach;
 
 <h3>Register employee</h3>
 
-<?php $form = ActiveForm::begin(); ?>
+<?php $form = ActiveForm::begin([
+        'options'=>[
+            'id' => 'testForm', 
+            'class'=>'form-horizontal']
+        ]); 
+); ?>
 
     <?php echo $form->field($model, 'firstName'); ?>
 
