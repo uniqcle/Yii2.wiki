@@ -102,6 +102,22 @@ return [
 
 ### Выполнение SELECT-запросов
 * queryAll()
+```php
+   $sql = "SELECT * FROM cities; "; 
+   $result = Yii::$app->db->createCommand($sql)->queryAll();
+```
 * queryColumn()
+```php
+   $sql = "SELECT name FROM cities; "; 
+   $result = Yii::$app->db->createCommand($sql)->queryColumn();
+```
 * queryOne()
+```php
+   $sql = "SELECT * FROM cities WHERE id = 3; "; 
+   $result = Yii::$app->db->createCommand($sql)->queryOne();
+```
 * queryScalar()
+```php
+   $sql = "SELECT COUNT(*) as count FROM cities; "; 
+   $result = Yii::$app->db->createCommand($sql)->queryScalar();
+```
