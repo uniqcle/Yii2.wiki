@@ -121,3 +121,8 @@ return [
    $sql = "SELECT COUNT(*) as count FROM cities; "; 
    $result = Yii::$app->db->createCommand($sql)->queryScalar();
 ```
+### Выполнение не SELECT запросов
+```php
+   $sql= "UPDATE..."
+   ...->createCommand($sql)->execute();
+```
