@@ -98,3 +98,4 @@ return [
         ],
 ...
 ```
+> Вызов ```  Yii::$app->db2->createCommand($sql); ```
