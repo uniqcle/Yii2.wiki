@@ -123,6 +123,6 @@ return [
 ```
 ### Выполнение не SELECT запросов
 ```php
-   $sql= "UPDATE..."
+   $sql= "INSERT, UPDATE, DELETE..."
    ...->createCommand($sql)->execute();
 ```
