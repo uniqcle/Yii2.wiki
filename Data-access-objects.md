@@ -99,3 +99,9 @@ return [
 ...
 ```
 > Вызов ```  Yii::$app->db2->createCommand($sql); ```
+
+### Выполнение SELECT-запросов
+* queryAll()
+* queryColumn()
+* queryOne()
+* queryScalar()
