@@ -1,4 +1,9 @@
 Миграции являются частью Консольного приложения и находятся в ```console/migrations```
+* [Creating migrations](https://github.com/uniqcle/Yii2/wiki/Migration#creating-migrations)
+* [An alternative way to create migrations](https://github.com/uniqcle/Yii2/wiki/Migration#an-alternative-way-to-create-migrations)
+* [Application of migrations](https://github.com/uniqcle/Yii2/wiki/Migration#application-of-migrations)
+* [List of all database access methods](https://github.com/uniqcle/Yii2/wiki/Migration#list-of-all-database-access-methods)
+* [Example](https://github.com/uniqcle/Yii2/wiki/Migration#example)
 
 ### Creating migrations
 Создание таблицы подписчики
