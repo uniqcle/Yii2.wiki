@@ -261,7 +261,50 @@ class m190820_040204_insert extends Migration
 
 }
 ```
+### Simple work with ActiveRecord
+```frontend\controllers\BookshopController.php```
+```php
+namespace frontend\controllers;
 
+use frontend\models\Book; 
+
+class BookshopController extends \yii\web\Controller
+{
+    public function actionIndex()
+    {   
+    	$model = new Book(); 
+
+    	$model->title = 'Test book'; 
+    	$model->publisher_id = 2;
+
+    	$model->save();
+
+        return $this->render('index');
+    }
+
+}
+```
+```frontend\models\Book.php```
+```php
+namespace frontend\models; 
+
+use yii\db\ActiveRecord; 
+
+class Book extends ActiveRecord 
+{
+	//Указываем классу Book с какой таблицей он должен работать
+	public static function tableName(){
+		return '{{books}}'; //Возвращает имя таблицы, с кот. будет работать данный класс
+	}
+
+	public function rules(){
+
+		return [
+			[['title'], 'required']
+		]; 
+	}
+}
+```
 
 
 
