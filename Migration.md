@@ -1,6 +1,6 @@
 Миграции являются частью Консольного приложения и находятся в ```console/migrations```
 
-### Создание миграций
+### Creating migrations
 Создание таблицы подписчики
 ```php
 cd /var/www/yii2site.ru                        # Переходим в папку проекта
@@ -37,7 +37,7 @@ class m190716_044922_create_table_subscribers extends Migration
 }
 ```
 
-### Альтернативный способ создания миграций ###
+### An alternative way to create migrations ###
 
 Создание таблицы подписчики
 ```php
@@ -65,7 +65,7 @@ class m190716_073752_create_subscribers_table extends Migration
 }
 ```
 
-### Применение миграций ###
+### Application of migrations ###
 
 ```php
 yii migrate                  # Для применения нескольких миграций  
@@ -76,7 +76,7 @@ yii migrate/redo [step]      # Для повторного применения 
 yii migrate/history [limit]  # Просмотр примененных миграций [limit] – количество записей 
 yii migrate/new [limit]      # Просмотр новых миграций, которые ещё не были применены. [limit] – кол-во записей
 ```
-### Список всех методов доступа к БД
+### List of all database access methods
 ```php
 execute()     # выполнение SQL инструкции
 
@@ -112,7 +112,7 @@ dropIndex()   # удаление индекса
 ```
 
 
-### Пример: 
+### Example: 
 ```php
 use yii\db\Schema; 
 use yii\db\Migration; 
@@ -146,7 +146,7 @@ public function up() {
 }
 ```
 
-### Документация
+### Documentation
 * [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
 * [Класс Миграция](https://www.yiiframework.com/doc/api/2.0/yii-db-migration)
 * [Миграции баз данных](https://yiiframework.com.ua/ru/doc/guide/2/db-migrations/)
