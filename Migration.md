@@ -150,6 +150,176 @@ public function up() {
     }
 }
 ```
+### Example 2
+#### 1-я миграция
+Создаем таблицы
+```php
+use yii\db\Migration;
+
+class m190819_083127_books_shop extends Migration
+{
+
+public function safeUp(){
+        $this->createBooks(); 
+        $this->createPublishers(); 
+        $this->createAuthors();
+        $this->createBooksToAuthors(); 
+
+    }
+
+    public function safeDown(){
+
+        $this->dropTable('books');
+        $this->dropTable('publishers'); 
+        $this->dropTable('authors'); 
+        $this->dropTable('books_to_authors'); 
+    }
+
+     //////////////////////////////////////////////////////////////////
+    //BOOKS
+    //////////////////////////////////////////////////////////////////
+    public function createBooks(){
+
+        //Создание таблицы
+        $this->createTable('books', [
+            'id' => $this->primaryKey(), 
+            'title' => $this->string(256), 
+            'publisher_id' => $this->integer(11)->notNull()
+        ]);      
+    }
+
+
+     //////////////////////////////////////////////////////////////////
+    //PUBLISHERS
+    //////////////////////////////////////////////////////////////////
+    public function createPublishers(){
+
+        //Создание таблицы publishers
+        $this->createTable('publishers', [
+            'id' => $this->primaryKey(), 
+            'name' => $this->string(11)
+        ]);
+    }
+
+
+    //////////////////////////////////////////////////////////////////
+    //AUTHORS
+    //////////////////////////////////////////////////////////////////
+    public function createAuthors(){
+
+        $this->createTable('authors', [
+            'id' => $this->primaryKey(), 
+            'name' => $this->string(11)
+        ]);
+    }
+
+
+     //////////////////////////////////////////////////////////////////
+    //BOOKS_TO_AUTHORS
+    //////////////////////////////////////////////////////////////////
+    public function createBooksToAuthors(){
+
+     $this->createTable('books_to_authors', [
+        'books_id' => $this->integer(),
+        'author_id' => $this->integer(),
+        'created_at' => $this->dateTime(),
+        'PRIMARY KEY(books_id, author_id)',
+    ]);
+   }
+
+}
+```
+#### 2-я миграция. 
+Создаем связи
+```php
+use yii\db\Migration;
+
+class m190819_100700_foreign extends Migration
+{
+
+    public function safeUp()
+    {
+        //Добавление ключа к связывающей таблице books
+        $this->addForeignKey(
+             'fk-books-publishers',  //Название ограничения внешнего ключа.
+             'books',                //Таблица, к которой будет добавлено ограничение внешнего ключа.
+             'publisher_id',         //Имя столбца, к которому будет добавлено ограничение. Если столбцов несколько, разделите их запятыми или используйте массив.
+             'publishers',           //Таблица, на которую ссылается внешний ключ.
+             'id',                   // Имя столбца, на который ссылается внешний ключ. Если столбцов несколько, разделите их запятыми или используйте массив.
+             'CASCADE',              // delete
+             'CASCADE'               //update
+         );
+
+          $this->addForeignKey(
+            'fk-books',            
+            'books_to_authors',    
+            'books_id',            
+            'books',               
+            'id',                  
+            'RESTRICT',             
+            'RESTRICT'              
+        );
+
+          $this->addForeignKey(
+             'fk-authors', 
+             'books_to_authors', 
+             'author_id',
+             'authors', 
+             'id',
+             'RESTRICT',
+             'RESTRICT'
+          ); 
+    }
+
+    public function safeDown()
+    {
+        
+        $this->dropForeignKey('fk-books', 'books_to_authors'); 
+        $this->dropForeignKey('fk-authors', 'books_to_authors'); 
+        $this->dropForeignKey('fk-books-publishers', 'books');
+    }
+}
+```
+#### 3-яя миграция. 
+Добавляем данные
+```php
+use yii\db\Migration;
+
+class m190820_040204_insert extends Migration
+{
+ 
+    public function safeUp()
+    {
+        //Добавление в publishers
+        $this->insert('publishers', [
+            'id' => 1,
+            'name' => 'Эксмо'
+        ]);
+
+
+        //Добавление в books
+        $this->insert('books', [
+            'id' => 1,
+            'title' => 'Тестовая книга', 
+            'publisher_id' => 1
+        ]);
+    }
+
+ 
+    public function safeDown()
+    {
+       
+       $this->delete('books', ['in', 'id', [
+           1
+       ]]);
+
+       $this->delete('publishers', ['in', 'id', [
+           1
+       ]]);
+    }
+
+}
+```
 
 ### Documentation
 * [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
