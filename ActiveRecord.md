@@ -1,6 +1,6 @@
 * [Preparing Database](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#preparing-database)
 * [Simple work with ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#simple-work-with-activerecord)
-* [Methods of ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#methods-of-activerecord)
+
 
 ### Preparing Database
 #### Миграция 1. Создание таблиц
@@ -309,7 +309,7 @@ class Book extends ActiveRecord
 	}
 }
 ```
-### Methods of ActiveRecord
+
 
 
 
