@@ -152,8 +152,8 @@ public function up() {
 }
 ```
 ### Example 2
-#### 1-я миграция
-Создаем таблицы
+
+#### Миграция 1. Создание таблиц
 ```php
 use yii\db\Migration;
 
@@ -175,6 +175,8 @@ public function safeUp(){
         $this->dropTable('authors'); 
         $this->dropTable('books_to_authors'); 
     }
+
+
 
      //////////////////////////////////////////////////////////////////
     //BOOKS
@@ -230,8 +232,7 @@ public function safeUp(){
 
 }
 ```
-#### 2-я миграция. 
-Создаем связи
+#### Миграция 2. Добавление ключей
 ```php
 use yii\db\Migration;
 
@@ -281,9 +282,9 @@ class m190819_100700_foreign extends Migration
     }
 }
 ```
-#### 3-яя миграция. 
-Добавляем данные
+#### Миграция 3. Добавление данных
 ```php
+
 use yii\db\Migration;
 
 class m190820_040204_insert extends Migration
@@ -297,12 +298,97 @@ class m190820_040204_insert extends Migration
             'name' => 'Эксмо'
         ]);
 
+        $this->insert('publishers', [
+            'id' => 2,
+            'name' => 'Williams'
+        ]);
+
+         $this->insert('publishers', [
+            'id' => 3,
+            'name' => 'OReally'
+        ]);
+
+         $this->insert('publishers', [
+            'id' => 4,
+            'name' => 'Standard'
+        ]);
+
 
         //Добавление в books
         $this->insert('books', [
             'id' => 1,
-            'title' => 'Тестовая книга', 
+            'title' => 'Тестовая книга1', 
             'publisher_id' => 1
+        ]);
+
+        $this->insert('books', [
+            'id' => 2,
+            'title' => 'Тестовая книга2', 
+            'publisher_id' => 3
+        ]);
+
+        $this->insert('books', [
+            'id' => 3,
+            'title' => 'Тестовая книга3', 
+            'publisher_id' => 2
+        ]);
+
+        $this->insert('books', [
+            'id' => 4,
+            'title' => 'Тестовая книга4', 
+            'publisher_id' => 3
+        ]);
+
+        $this->insert('books', [
+            'id' => 5,
+            'title' => 'Тестовая книга5', 
+            'publisher_id' => 2
+        ]);
+
+        //Добавление в authors
+        $this->insert('authors', [
+            'id' => 1,
+            'name' => 'Автор 1' 
+        ]);
+
+        $this->insert('authors', [
+            'id' => 2,
+            'name' => 'Автор 2' 
+        ]);
+
+        $this->insert('authors', [
+            'id' => 3,
+            'name' => 'Автор 3' 
+        ]);
+
+        $this->insert('authors', [
+            'id' => 4,
+            'name' => 'Автор 4' 
+        ]);
+
+        //Добавление в books_to_authors
+        $this->insert('books_to_authors', [
+            'books_id' => 1,
+             'author_id' => 2,
+            'created_at' => '2019-08-19 13:45' 
+        ]);
+
+        $this->insert('books_to_authors', [
+            'books_id' => 2,
+            'author_id' => 3,
+            'created_at' => '2019-08-20 13:45'  
+        ]);
+
+        $this->insert('books_to_authors', [
+            'books_id' => 3,
+            'author_id' => 1,
+            'created_at' => '2019-08-21 13:45' 
+        ]);
+
+        $this->insert('books_to_authors', [
+            'books_id' => 4,
+            'author_id' => 4,
+            'created_at' => '2019-08-22 13:45' 
         ]);
     }
 
@@ -311,17 +397,24 @@ class m190820_040204_insert extends Migration
     {
        
        $this->delete('books', ['in', 'id', [
-           1
+           1, 2, 3, 4, 5, 6, 7, 8, 9, 10
        ]]);
 
        $this->delete('publishers', ['in', 'id', [
-           1
+           1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+       ]]);
+
+       $this->delete('books_to_authors', ['in', 'id', [
+           1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+       ]]);
+
+       $this->delete('authors', ['in', 'id', [
+           1, 2, 3, 4, 5, 6, 7, 8, 9, 10
        ]]);
     }
 
 }
 ```
-
 ### Documentation
 * [Типы данных для колонок](https://www.yiiframework.com/doc/api/2.0/yii-db-schemabuildertrait)
 * [Класс Миграция](https://www.yiiframework.com/doc/api/2.0/yii-db-migration)
