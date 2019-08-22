@@ -1,6 +1,6 @@
-* [Preparing Database. Migrations](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#preparing-database)
 * [Simple work with ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#simple-work-with-activerecord)
 * Getting Data
+* Inserting Data
 
 
 ### Simple work with ActiveRecord
