@@ -1,6 +1,6 @@
-* Getting Data
-* Example Getting Data
-* Inserting Data
+* [Getting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#getting-data)
+* [Example Getting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#example-getting-data)
+* [Inserting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#inserting-data)
 
 
 ### Getting Data
