@@ -1,11 +1,32 @@
 * Getting Data
 * Inserting Data
 
-
-* [Документация](https://github.com/yiisoft/yii2/blob/master/docs/guide-ru/db-active-record.md)
-* [Документация](https://yiiframework.com.ua/ru/doc/guide/2/db-active-record/)
+ActiveQuery object - Запрос к БД. Объект ActiveQuery собирает всю информацию, которую нужно выполнить. 
 ```php
+# Создать объект запроса к БД. Вернет объект класса ActiveQuery
+$query = Book::find(); 
+```
+#### 1) Методы модификации запроса
+```php
+# Каждый метод для модификации запроса изменяет внутреннее состояние query, поэтому query будет знать что ему делать
+$query->where(['id' => 1]);
+$query->orderBy('id');         
+$query->limit(2);              //У объекта query вызываем метод limit
+```
+#### 2) Методы получения данных
+```php
+$books = $query->all();
+```
+# Итог
+На выходе получаем массив объектов класса books (атрибуты и методы), а в DAO массив. 
+```php
+return $this->render('index', compact('books') );
+```
+Примеры:
+```php
+```
 
+```php
 //В контроллере 
 public function actionActiverecord(){
 $model = User::find()->all(); //Получаем все записи из таблицы User 
