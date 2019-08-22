@@ -57,9 +57,9 @@ use frontend\models\shop\Product;
 class ProductController extends Controller 
 {
 	public function actionIndex(){
-
-		$query = Product::find();              //Создать объект запроса к БД. Вернет объект класса ActiveQuery
-
+                //Создать объект запроса к БД. Вернет объект класса ActiveQuery
+		$query = Product::find();
+              
 		$brand = 1; 
 
 		$query->where(['brand' => $brand]);
