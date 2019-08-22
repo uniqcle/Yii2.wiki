@@ -1,55 +1,5 @@
-* [Simple work with ActiveRecord](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#simple-work-with-activerecord)
 * Getting Data
 * Inserting Data
-
-
-### Simple work with ActiveRecord
-```frontend\controllers\BookshopController.php```
-```php
-namespace frontend\controllers;
-
-use frontend\models\Book; 
-
-class BookshopController extends \yii\web\Controller
-{
-    public function actionIndex()
-    {   
-    	$model = new Book(); 
-
-    	$model->title = 'Test book'; 
-    	$model->publisher_id = 2;
-
-    	$model->save();
-
-        return $this->render('index');
-    }
-
-}
-```
-```frontend\models\Book.php```
-```php
-namespace frontend\models; 
-
-use yii\db\ActiveRecord; 
-
-class Book extends ActiveRecord 
-{
-	//Указываем классу Book с какой таблицей он должен работать
-	public static function tableName(){
-		return '{{books}}'; //Возвращает имя таблицы, с кот. будет работать данный класс
-	}
-
-	public function rules(){
-
-		return [
-			[['title'], 'required']
-		]; 
-	}
-}
-```
-
-
-
 
 
 * [Документация](https://github.com/yiisoft/yii2/blob/master/docs/guide-ru/db-active-record.md)
@@ -117,38 +67,4 @@ foreach($model as $user):
 	$user->name; 
 	$user->surname; 
 endforeach; 
-```
-#### Работа со связными данными #### 
-Для работы со связными данными посредством Active Record вы прежде всего должны объявить связи в классе Active Record. Эта задача решается простым объявлением методов получения связных данных для каждой интересующей вас связи как показано ниже:
-```php
-class Customer extends ActiveRecord
-{
-    public function getOrders()
-    {
-        return $this->hasMany(Order::className(), ['customer_id' => 'id']);
-    }
-}
-
-class Order extends ActiveRecord
-{
-    public function getCustomer()
-    {
-        return $this->hasOne(Customer::className(), ['id' => 'customer_id']);
-    }
-}
-```
-Покупатель может иметь много заказов в то время, как заказ может быть сделан лишь одним покупателем.
-#### Доступ к связным данным ####
-После объявления связей вы можете получать доступ к связным данным с помощью имён связей. Это происходит таким же образом, каким осуществляется доступ к свойству объекта объявленному с помощью метода получения связных данных. 
-```php
-// SELECT * FROM `customer` WHERE `id` = 123
-$customer = Customer::findOne(123);
-
-// SELECT * FROM `order` WHERE `customer_id` = 123
-// $orders - это массив объектов Order
-$orders = $customer->orders;
-```
-```php
-$customer->orders; // массив объектов `Order`
-$customer->getOrders(); // объект ActiveQuery
 ```
