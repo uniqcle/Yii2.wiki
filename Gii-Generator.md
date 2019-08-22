@@ -10,3 +10,17 @@ index
 #остальное по-умолч.
 ```
 
+### Model Generator
+```php
+# Table Name. Название таблицы подгружается автоматически
+publishers
+
+# Model Class Name. Название класса. 
+Publisher
+
+# Namespace для данного класса
+frontend\models\shop
+
+#остальное по-умолч.
+```
+
