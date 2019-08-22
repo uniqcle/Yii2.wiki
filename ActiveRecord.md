@@ -1,6 +1,8 @@
 * Getting Data
 * Inserting Data
 
+
+### Getting Data
 ActiveQuery object - Запрос к БД. Объект ActiveQuery собирает всю информацию, которую нужно выполнить. 
 ```php
 # Создать объект запроса к БД. Вернет объект класса ActiveQuery
@@ -18,7 +20,7 @@ $query->limit(2);              //У объекта query вызываем мет
 ```php
 $books = $query->all();
 ```
-# Итог
+#### Итог
 На выходе получаем массив объектов класса books (атрибуты и методы), а в DAO массив. 
 ```php
 return $this->render('index', compact('books') );
