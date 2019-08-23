@@ -21,6 +21,18 @@ class UserController extends AppController
     public $layout = 'basic'; 
 
     public function actionIndex(){
+        $this->view->title = "Title книжного магазина"; 
+
+    	$this->view->registerMetaTag([
+    		'name' => 'keywords', 
+    		'content' => 'Ключевики'
+    	]);
+
+    	$this->view->registerMetaTag([
+    		'name' => 'description', 
+    		'content' => 'Описание страницы...'
+    	]); 
+
         $test = 'test';
         return $this->render('index', compact('test') );
     }
