@@ -160,6 +160,12 @@ use yii\db\Migration;
 class m190819_083127_books_shop extends Migration
 {
 
+public function init()
+{
+   $this->db = 'db2';
+   parent::init();
+}
+
 public function safeUp(){
         $this->createBooks(); 
         $this->createPublishers(); 
