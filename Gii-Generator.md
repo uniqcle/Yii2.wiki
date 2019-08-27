@@ -26,7 +26,7 @@ frontend\models\shop
 ### CRUD Generator
 ```php
 # Model Class Название модели
-Publisher
+frontend\models\lib\Publisher
 
 # Controller Class Название контроллера
 frontend\controllers\lib\PublisherController
