@@ -415,3 +415,208 @@ use yii\helpers\ArrayHelper;
 <?php ActiveForm::end(); ?>
 ```
 ### Updating & Deleting Data
+Контроллер ```frontend\controllers\lib\AuthorController.php```
+```php
+namespace frontend\controllers\lib;
+
+use Yii; 
+use frontend\models\lib\Author; 
+
+class AuthorController extends \yii\web\Controller
+{
+    
+    //ПРОСМОТР
+    public function actionIndex()
+    {
+        $authors = Author::find()->all(); 
+
+        return $this->render('index', [
+            'authors' => $authors
+        ]);
+    }
+
+
+    //СОЗДАНИЕ НОВОГО АВТОРА
+    public function actionCreate()
+    {
+
+        $author = new Author(); 
+
+        $formData = Yii::$app->request->post(); 
+
+        if( $author->load($formData) && $author->save() ){
+            Yii::$app->session->setFlash('success', 'Новый автор добавлен'); 
+            return $this->refresh();
+        }
+
+        return $this->render('create', [
+            'author' => $author
+        ]);
+    }
+
+
+
+    //РЕДАКТИРОВАНИЕ
+    public function actionUpdate($id)
+    {
+        $author = Author::findOne($id); 
+
+        $formData = Yii::$app->request->post(); 
+
+        if( $author->load($formData) && $author->save() ){
+            Yii::$app->session->setFlash('success', 'Данные автора обновлены'); 
+            return $this->redirect(['lib/author/index']);
+        }
+
+        return $this->render('update', [
+            'author' => $author
+        ]);
+    }
+
+
+    //УДАЛЕНИЕ
+    public function actionDelete($id)
+    {
+        $author = Author::findOne($id); 
+
+        $author->delete(); 
+
+        Yii::$app->session->setFlash('danger', 'Данная запись удалена!');
+
+        return $this->redirect(['lib/author/index']);
+    }
+}
+```
+Модель Author ```frontend\models\lib\Author.php```
+```php
+namespace frontend\models\lib;
+
+use Yii;
+
+/**
+ * This is the model class for table "authors".
+ *
+ * @property int $id
+ * @property string $name
+ */
+class Author extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'authors';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['name'], 'string', 'max' => 11],
+            [['last_name'], 'string', 'max' => 256]
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'name' => 'Имя автора',
+        ];
+    }
+
+    public function getFullAuthorsName(){
+        return $this->name.' '.$this->last_name; 
+    }
+}
+```
+Вью Index ```frontend\views\lib\author\index.php```
+```php
+/* @var $this yii\web\View */
+/* var $authors frontend\models\lib\Author */
+
+use yii\helpers\Url; 
+?>
+<h1>Список авторов</h1>
+
+<div class="container">
+	<div class="row">
+		<a href = "<?php echo Url::to(['lib/author/create']);?>" class = "btn btn-success"> Добавить нового автора </a>
+		</br>
+		<table class="table">
+		  <thead>
+		    <tr>
+		      <th scope="col">#</th>
+		      <th scope="col">Name of Author</th>
+		      <th scope="col">Update</th>
+		      <th scope="col">Delete</th>
+		    </tr>
+		  </thead>
+		  <tbody>
+			<?php foreach($authors as $author): ?>	  	
+			    <tr>
+			      <th scope="row"><?=$author->id; ?></th>
+
+			      <td><?=$author->getFullAuthorsName(); ?></td>
+
+			      <td><a href = "<?php echo Url::to(['lib/author/update', 'id' => $author->id]); ?>" class = "btn btn-info btn-sm"> Update </a></td>
+
+			      <td><a href = "<?php echo Url::to(['lib/author/delete', 'id' => $author->id]); ?>" class = "btn btn-danger btn-sm">Delete</a></td>
+			    </tr>
+            <?php endforeach; ?>
+		  </tbody>
+		</table>
+	</div>
+</div>
+```
+Вью Create ```frontend\models\lib\author\create.php```
+```php
+<?php
+/* @var $this yii\web\View */
+use yii\helpers\Html; 
+use yii\widgets\ActiveForm; 
+use yii\helpers\Url; 
+?>
+<h1>Create New Author</h1>
+
+	<?php $form = ActiveForm::begin();  ?>
+
+	<?php echo $form->field($author, 'name'); ?>
+
+	<?php echo $form->field($author, 'last_name'); ?>
+
+	<?php echo Html::submitButton('Добавить', ['class' => 'btn btn-success']); ?>
+
+<?php ActiveForm::end();  ?>
+
+</br>
+<a href = "<?php echo Url::to(['lib/author/index']); ?>">Назад</a>
+```
+Вью Update ```frontend\models\lib\author\update.php```
+```php
+/* @var $this yii\web\View */
+use yii\helpers\Html; 
+use yii\widgets\ActiveForm; 
+use yii\helpers\Url; 
+?>
+<h1>Update Author</h1>
+
+	<?php $form = ActiveForm::begin();  ?>
+
+	<?php echo $form->field($author, 'name'); ?>
+
+	<?php echo $form->field($author, 'last_name'); ?>
+
+	<?php echo Html::submitButton('Изменить', ['class' => 'btn btn-success']); ?>
+
+<?php ActiveForm::end();  ?>
+
+</br>
+<a href = "<?php echo Url::to(['lib/author/index']); ?>">Назад</a>
+```
