@@ -23,4 +23,12 @@ frontend\models\shop
 
 #остальное по-умолч.
 ```
+### CRUD Generator
+```php
+# Model Class Название модели
+Publisher
 
+# Controller Class Название контроллера
+frontend\controllers\lib\PublisherController
+
+```
