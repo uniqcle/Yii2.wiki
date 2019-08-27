@@ -1,7 +1,7 @@
 * [Getting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#getting-data)
 * [Example Getting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#example-getting-data)
 * [Inserting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#inserting-data)
-* Updating & Deleting Data
+* [Updating & Deleting Data](https://github.com/uniqcle/Yii2/wiki/ActiveRecord#updating--deleting-data)
 
 
 ### Getting Data
