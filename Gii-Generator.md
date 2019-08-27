@@ -31,4 +31,6 @@ frontend\models\lib\Publisher
 # Controller Class Название контроллера
 frontend\controllers\lib\PublisherController
 
+# View Path
+@app/views/lib/publisher
 ```
