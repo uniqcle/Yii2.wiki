@@ -414,3 +414,4 @@ use yii\helpers\ArrayHelper;
 
 <?php ActiveForm::end(); ?>
 ```
+### Updating & Deleting Data
