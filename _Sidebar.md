@@ -35,3 +35,4 @@
   - [Errors](https://github.com/uniqcle/Yii2/wiki/Errors)
 * Widgets
   - [DatePicker Widget for Yii2](https://github.com/uniqcle/Yii2/wiki/DatePicker-Widget-for-Yii2)
+  - [Yii2 Highcharts Widget](https://github.com/miloschuman/yii2-highcharts)
