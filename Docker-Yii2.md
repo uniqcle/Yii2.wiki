@@ -41,6 +41,9 @@ RUN apt-get install -y \
     php-memcached php-ftp php-imap \
     php-curl iputils-ping
 
+# Install Composer
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
 #после завершения установок всех пакетов - обновим индекс
 RUN apt-get update
 
