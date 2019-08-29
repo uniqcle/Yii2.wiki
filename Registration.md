@@ -109,3 +109,121 @@ class UserController extends \yii\web\Controller
 
 }
 ```
+```frontend\models\forms\SignupForm.php```
+```php
+namespace frontend\models\forms; 
+
+use Yii; 
+use yii\base\Model; 
+use frontend\models\User; 
+
+class SignupForm extends Model
+{
+	public $username; 
+	public $email; 
+	public $password; 
+
+	public function rules(){
+		return [
+			['username', 'trim'], 
+			['username', 'required'], 
+			['username', 'string', 'min' => 2, 'max' => 255], 
+
+			['email', 'trim'], 
+			['email', 'required'], 
+			['email', 'email'], 
+			['email', 'string', 'min' => 2, 'max' => 255], 
+			['email', 'unique', 'targetClass' => User::className() ], //Обращаемся к классу User для проврки уникальности email в БД
+
+			['password', 'required'], 
+			['password', 'string', 'min' => 6]
+		]; 
+	}
+
+	public function save(){
+
+		if( $this->validate() ){
+
+			$user = new User(); 
+
+			$user->username      = $this->username; 
+			$user->email         = $this->email; 
+			$user->created_at    = $time = time(); 
+			$user->updated_at    = $time; 
+			$user->auth_key      = Yii::$app->security->generateRandomString(); 
+			$user->password_hash = Yii::$app->security->generatePasswordHash( $this->password ); 
+
+			return $user->save(); 
+		} 
+
+		return false; 
+	}
+
+}
+```
+```frontend\views\user\signup.php```
+```php
+/* @var $this yii\web\View */
+/* @var $form yii\bootstrap\ActiveForm */
+/* @var $model \frontend\models\SignupForm */
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+$this->title = 'Signup';
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<div class="site-signup">
+    <h1><?= Html::encode($this->title) ?></h1>
+
+    <p>Please fill out the following fields to signup:</p>
+
+    <div class="row">
+        <div class="col-lg-5">
+            <?php $form = ActiveForm::begin(['id' => 'form-signup']); ?>
+
+                <?= $form->field($model, 'username')->textInput(['autofocus' => true]) ?>
+
+                <?= $form->field($model, 'email') ?>
+
+                <?= $form->field($model, 'password')->passwordInput() ?>
+
+                <div class="form-group">
+                    <?= Html::submitButton('Signup', ['class' => 'btn btn-primary', 'name' => 'signup-button']) ?>
+                </div>
+
+            <?php ActiveForm::end(); ?>
+        </div>
+    </div>
+</div>
+```
+```frontend\models\User.php```
+```php
+namespace frontend\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "user".
+ *
+ * @property int $id
+ * @property string $username
+ * @property string $auth_key
+ * @property string $password_hash
+ * @property string $password_reset_token
+ * @property string $email
+ * @property int $status
+ * @property int $created_at
+ * @property int $updated_at
+ */
+class User extends \yii\db\ActiveRecord
+{
+
+    public static function tableName()
+    {
+        return 'user';
+    }
+
+    //Удаляем валидацию данных, чтоб не использовать сценарии. 
+    //Лучше использовать правила валидации на стороне модели ФОРМ. 
+
+}
+```
