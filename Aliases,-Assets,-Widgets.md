@@ -359,7 +359,7 @@ class GalleryAsset extends AssetBundle
 ```
 ### Widgets
 
-#### Widget со View
+#### Widget with View
 
 Добавляем папку ```frontend/widgets/newsList```, где ```newsList``` имя виджета. 
 
@@ -431,7 +431,7 @@ $this->params['breadcrumbs'][] = $this->title;
 	</div>
 </div>
 ```
-#### Widget с Init
+#### Widget with Init
 ```frontend\widgets\MyWidget\MyWidget.php```
 ```php
 namespace frontend\widgets\MyWidget; 
@@ -463,4 +463,4 @@ class MyWidget extends Widget
     <?php echo MyWidget::widget(['name' => 'Andrey']);  ?>
 </div>
 ```
-#### Вывод пользовательского контента внутри виджета
+#### Output Custom Content
