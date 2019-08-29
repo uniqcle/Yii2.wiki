@@ -4,7 +4,7 @@
   - [2. Asset Bundles](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#2-asset-bundles)
 * Widgets
   - [Widget со View](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#widget-%D1%81%D0%BE-view)
-  - [Widget с Init]()
+  - [Widget с Init](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#widget-%D1%81-init)
   - [Вывод пользовательского контента внутри виджета]()
 
 ### Aliases
@@ -463,3 +463,4 @@ class MyWidget extends Widget
     <?php echo MyWidget::widget(['name' => 'Andrey']);  ?>
 </div>
 ```
+#### Вывод пользовательского контента внутри виджета
