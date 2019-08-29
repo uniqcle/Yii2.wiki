@@ -55,8 +55,7 @@ views\site\resetPassword.php
 views\site\signup.php
 ```
 
-При возникновении ошибки ```User::identityClass must be set ``` в ```frontend\views\layouts\main.php```
-комментируем блок 
+При возникновении ошибки ```User::identityClass must be set ``` в ```frontend\views\layouts\main.php``` комментируем блок 
 ```php
 ...
 if (Yii::$app->user->isGuest) {
