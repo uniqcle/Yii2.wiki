@@ -84,7 +84,7 @@ use frontend\models\forms\SignupForm;
 class UserController extends \yii\web\Controller
 {
 
-	public function actionSignup()
+    public function actionSignup()
     {
 
     	$model = new SignupForm(); 
