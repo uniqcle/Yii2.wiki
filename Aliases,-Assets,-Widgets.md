@@ -3,9 +3,9 @@
   - [1. Connecting styles and scripts right on the page](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#1-connecting-styles-and-scripts-right-on-the-page)
   - [2. Asset Bundles](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#2-asset-bundles)
 * Widgets
-  - [Widget with View]()
-  - [Widget with Init]()
-  - [Output Custom Content]()
+  - [Widget with View](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#widget-with-view)
+  - [Widget with Init](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#widget-with-init)
+  - [Output Custom Content](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#output-custom-content)
 
 ### Aliases
 Используется для работы с путями
