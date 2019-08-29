@@ -1,6 +1,8 @@
 В инициализирующей миграции ```console\migrations\*_init.php``` создается таблица ```user```. 
 
 При необходимости на основе ее создаем таблицу (если ранее не была создана). 
+
+#### Удаляем
 ```
 common\models\LoginForm.php
 common\models\User.php
