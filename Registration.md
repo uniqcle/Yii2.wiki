@@ -162,6 +162,7 @@ class SignupForm extends Model
 }
 ```
 ```frontend\views\user\signup.php```
+Можно взять отсюда [frontend/views/site/signup.php](https://github.com/yiisoft/yii2-app-advanced/blob/master/frontend/views/site/signup.php)
 ```php
 /* @var $this yii\web\View */
 /* @var $form yii\bootstrap\ActiveForm */
