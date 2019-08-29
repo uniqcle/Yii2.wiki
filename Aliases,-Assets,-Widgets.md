@@ -359,6 +359,8 @@ class GalleryAsset extends AssetBundle
 ```
 ### Widgets
 
+#### Widget со View
+
 Добавляем папку ```frontend/widgets/newsList```, где ```newsList``` имя виджета. 
 
 Создаем класс widget ```frontend/widgets/newsList/newsList.php```
@@ -429,4 +431,35 @@ $this->params['breadcrumbs'][] = $this->title;
 	</div>
 </div>
 ```
+#### Widget с Init
+```frontend\widgets\MyWidget\MyWidget.php```
+```php
+namespace frontend\widgets\MyWidget; 
 
+use yii\base\Widget; 
+
+class MyWidget extends Widget 
+{	
+	public $name; 
+
+	public function init(){
+		parent::init(); 
+
+		if($this->name === null ){
+			$this->name = 'Гость'; 
+		}
+
+	}
+
+	public function run(){
+		return $this->name. ', привет!'; 
+	}
+}
+```
+Вывод в любом View
+```php
+<!-- Вывод Виджета --> 
+<div class="container">
+    <?php echo MyWidget::widget(['name' => 'Andrey']);  ?>
+</div>
+```
