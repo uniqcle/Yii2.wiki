@@ -464,3 +464,37 @@ class MyWidget extends Widget
 </div>
 ```
 #### Output Custom Content
+Вывод в любом View
+```php
+<!-- Вывод Виджета --> 
+<div class="container">
+    <?php MyWidget::begin();  ?>
+        <h3>привет, мир!</h3>
+    <?php MyWidget::end();  ?>
+</div>
+```
+```frontend\widgets\MyWidget\MyWidget.php```
+```php
+namespace frontend\widgets\MyWidget; 
+
+use yii\base\Widget; 
+
+class MyWidget extends Widget 
+{	
+	public function init(){
+		parent::init(); 
+		ob_start(); //Буферизируем весь вывод
+	}
+
+	public function run(){
+		$content = ob_get_clean(); 
+		$content = mb_strtoupper($content, 'utf-8'); 
+
+		return $this->render('index', ['content' => $content]); 
+	}
+}
+```
+```frontend\widgets\MyWidget\views\index.php```
+```php
+<?=$content; ?>
+```
