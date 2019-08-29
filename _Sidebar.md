@@ -31,4 +31,5 @@
   - [Заказ Окна с сайта](https://github.com/uniqcle/Yii2/wiki/%D0%97%D0%B0%D0%BA%D0%B0%D0%B7-%D0%BE%D0%BA%D0%BD%D0%B0-%D1%81-%D1%81%D0%B0%D0%B9%D1%82%D0%B0)
 * Widgets
   - [DatePicker Widget](https://github.com/uniqcle/Yii2/wiki/DatePicker-Widget-for-Yii2)
+  - [JUI Extension for Yii2](https://www.yiiframework.com/extension/yiisoft/yii2-jui#installation)
   - [Yii2 Highcharts Widget](https://github.com/miloschuman/yii2-highcharts)
