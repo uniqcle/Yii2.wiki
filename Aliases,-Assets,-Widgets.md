@@ -3,9 +3,9 @@
   - [1. Connecting styles and scripts right on the page](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#1-connecting-styles-and-scripts-right-on-the-page)
   - [2. Asset Bundles](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#2-asset-bundles)
 * Widgets
-  - [Widget со View](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#widget-%D1%81%D0%BE-view)
-  - [Widget с Init](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#widget-%D1%81-init)
-  - [Вывод пользовательского контента внутри виджета](https://github.com/uniqcle/Yii2/wiki/Aliases,-Assets,-Widgets#%D0%92%D1%8B%D0%B2%D0%BE%D0%B4-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82%D0%B0-%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B8-%D0%B2%D0%B8%D0%B4%D0%B6%D0%B5%D1%82%D0%B0)
+  - [Widget with View]()
+  - [Widget with Init]()
+  - [Output Custom Content]()
 
 ### Aliases
 Используется для работы с путями
