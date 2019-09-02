@@ -128,6 +128,7 @@ class SignupForm extends Model
 			['username', 'trim'], 
 			['username', 'required'], 
 			['username', 'string', 'min' => 2, 'max' => 255], 
+                        ['username', 'unique', 'targetClass' => User::className() ],
 
 			['email', 'trim'], 
 			['email', 'required'], 
