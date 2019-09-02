@@ -16,6 +16,7 @@
 [['link'], 'url', 'defaultScheme' => 'http'],  // Validates URL. Prepend scheme if neede
 ```
 ### Custom Validation Function
+Собственные валидаторы ничего не должны возвращать. Единственное в случае ошибки - вызывать метод addError() в случае ошибки. 
 ```php
 ...
     public function rules(){
