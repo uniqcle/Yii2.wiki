@@ -7,7 +7,7 @@
 Подробно: [Идентификация, аутентификация, авторизация](http://it-uroki.ru/uroki/bezopasnost/identifikaciya-autentifikaciya-avtorizaciya.html)
 
 Вход на сайт
-```php
+```
 - username // Идентификация
 - password // Аутентификация
 ```
