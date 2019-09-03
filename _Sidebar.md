@@ -26,6 +26,7 @@
   - [CRUD](https://github.com/uniqcle/Yii2/wiki/CRUD)
   - [Registration](https://github.com/uniqcle/Yii2/wiki/Registration)
   - [Authorization](https://github.com/uniqcle/Yii2/wiki/Authorization)
+  - [Events](https://github.com/uniqcle/Yii2/wiki/Events)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
 * Tasks
   - [Отправка писем по БД подписчиков](https://github.com/uniqcle/Yii2/wiki/%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0-%D0%BF%D0%B8%D1%81%D0%B5%D0%BC-%D0%BF%D0%BE-%D0%91%D0%94-%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D1%87%D0%B8%D0%BA%D0%BE%D0%B2)
