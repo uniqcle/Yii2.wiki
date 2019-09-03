@@ -65,7 +65,7 @@ class NewsController extends Controller
 }
 ```
 
-Затем используем этот класс в модели ```News``
+Затем используем этот класс в модели ```News```
 ```php
 namespace frontend\models;
 
