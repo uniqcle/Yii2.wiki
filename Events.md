@@ -96,7 +96,9 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     }
 ...
 }
-### В модели, метод init **навешиваем действия к событию** 
+```
+### В модели, метод init навешиваем действия к событию
+
 ```frontend\controllers\UserController.php```
 ```php
 namespace frontend\controllers;
