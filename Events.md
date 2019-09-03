@@ -4,7 +4,8 @@
 * Навешать это действие на событие
 * Вызвать выполнение события
 
-В контроллере **навешиваем действия к событию** ```frontend\controllers\UserController.php```
+### В контроллере **навешиваем действия к событию** 
+```frontend\controllers\UserController.php```
 ```php
 namespace frontend\controllers;
 
@@ -95,3 +96,79 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     }
 ...
 }
+### В модели, метод init **навешиваем действия к событию** 
+```frontend\controllers\UserController.php```
+```php
+namespace frontend\controllers;
+
+use Yii; 
+use frontend\models\forms\SignupForm; 
+use frontend\models\forms\LoginForm; 
+use frontend\models\User; 
+
+class UserController extends \yii\web\Controller
+{
+	
+    public function actionSignup(){ }
+    public function actionLogin(){ }
+
+    public function actionLogout(){
+    }
+
+    public function actionEvents(){
+         $user = new User(); 
+         $user->userRegistered(); 
+      }
+}
+```
+Модель ```frontend\models\User.php```
+```php
+namespace frontend\models;
+
+use Yii;
+use yii\web\IdentityInterface; 
+
+class User extends \yii\db\ActiveRecord implements IdentityInterface
+{
+
+    //НАЗЫВАЕМ СОБЫТИЕ
+    //Константа с названием события
+    const USER_REGISTERED = 'user registered'; 
+
+    public function init(){
+        //СОЗДАЕМ И НАВЕШИВАЕМ ДЕЙСТВИЯ К СОБЫТИЮ 
+         //В ней методы навызывания и отвязывания действий по отношению к событию on(), off()
+         //on(Название события, само действие, кот. нужно сделать после этого события)
+         $this->on(USER::USER_REGISTERED, function($event){
+            var_dump($event->name);    //Выводит названия события
+            var_dump($event->sender); //Та модель, в кот. было взывано событие
+            var_dump($event->data);    // Доп. инфа, передается 3-м параметром после действия. Строка, массив, др. объект
+            var_dump('Вызов события 1'); 
+         }, 'Дополнительная информация'); 
+
+         //Действия можно передать 4-мя способами
+         #1 Callback. Как выше
+
+         #2 Передать объект, 2-й параметр - метод в этом объекте
+         $this->on(USER::USER_REGISTERED, [$this, 'methodFromObject']); 
+
+         #3 Если в другой модели. 
+         //Путь к этому классу и название статичного метода
+         $this->on(USER::USER_REGISTERED, ['frontend\models\User', 'staticMethodFromClass']); 
+
+         #4 Использование глобальных ф-ий PHP
+         $this->on(USER::USER_REGISTERED, 'get_class' ); 
+    }
+
+    
+    public function userRegistered(){
+         //ВЫЗОВ СОБЫТИЯ
+         $this->trigger(USER::USER_REGISTERED); 
+    }
+
+
+    public static function tableName(){
+        return 'user';
+    }
+    ...
+```
