@@ -55,7 +55,6 @@ class UserController extends \yii\web\Controller
          #4 Использование глобальных ф-ий PHP
          $user->on(USER::USER_REGISTERED, 'get_class' ); 
 
-
          //ВЫЗОВ СОБЫТИЯ
          $user->trigger(USER::USER_REGISTERED); 
 
@@ -166,6 +165,15 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     public function userRegistered(){
          //ВЫЗОВ СОБЫТИЯ
          $this->trigger(USER::USER_REGISTERED); 
+    }
+
+    public function methodFromObject($event){
+        var_dump('Вызов события 2'); 
+        $event->handled = true;      //После этого дальнейшие действия в события прекращаются.
+    }
+
+    public static function staticMethodFromClass(){
+        var_dump('Вызов события 3'); 
     }
 
 
