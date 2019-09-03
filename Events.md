@@ -4,7 +4,8 @@
 * Навешать это действие на событие
 * Вызвать выполнение события
 
-### В контроллере **навешиваем действия к событию** 
+### In Controller 
+навешиваем действия к событию
 ```frontend\controllers\UserController.php```
 ```php
 namespace frontend\controllers;
@@ -96,7 +97,9 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 ...
 }
 ```
-### В модели, метод init навешиваем действия к событию
+### In Model
+
+В методе init() навешиваем действия к событию
 
 ```frontend\controllers\UserController.php```
 ```php
