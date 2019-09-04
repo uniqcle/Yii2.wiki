@@ -1,6 +1,6 @@
-* [In Controller]()
-* [In Model]()
-* [Service as Component]()
+* [In Controller](https://github.com/uniqcle/Yii2/wiki/Events#in-controller)
+* [In Model](https://github.com/uniqcle/Yii2/wiki/Events#in-model)
+* [Service as Component](https://github.com/uniqcle/Yii2/wiki/Events#service-as-component)
 
 1. Назвать событие. 
 Например, "Пользователь зарегестрировался"
