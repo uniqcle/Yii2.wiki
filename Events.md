@@ -190,3 +190,126 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     ...
 ```
 ### Service as Component
+Контроллер ```frontend\controllers\UserController.php``` 
+```php
+namespace frontend\controllers;
+
+use Yii; 
+use frontend\models\forms\SignupForm; 
+use frontend\models\forms\LoginForm; 
+use frontend\models\User; 
+
+class UserController extends \yii\web\Controller
+{
+    //Register
+    public function actionSignup()
+    {	
+    	$model = new SignupForm(); 
+    	if($model->load( Yii::$app->request->post() ) && $user = $model->save() ){
+            Yii::$app->user->login( $user ); 
+    		Yii::$app->session->setFlash('success', 'New user added!'); 
+    		return $this->redirect(['site/index']); 
+    	}
+        return $this->render('signup', [
+        	'model' => $model
+        ]);
+    }
+
+    //Login
+    public function actionLogin(){
+        $model = new LoginForm(); 
+        if( $model->load( Yii::$app->request->post() ) && $model->login() ){
+            Yii::$app->session->setFlash('success', 'Вы успешно авторизовались!');
+            return $this->redirect(['/site/index']);  
+        }
+
+        return $this->render('login', [
+            'model' => $model
+        ]); 
+    }
+
+    public function actionLogout(){
+        Yii::$app->user->logout(); 
+        return $this->redirect(['site/index']); 
+    }
+
+}
+```
+В модели ```frontend\models\forms\SignupForm``` после валидации и сохранения данных пользователя в БД вместо вызова методов компонента, вызываем событие ```$user->userRegistered($event)```, в кот. подключены методы, а в нем передаем объект ```$event```, куда записываем все данные по данному событию. 
+```php
+namespace frontend\models\forms; 
+
+use Yii; 
+use yii\base\Model; 
+use frontend\models\User; 
+use frontend\models\events\UserRegisterEvent; 
+
+class SignupForm extends Model 
+{
+	public $username; 
+	public $email; 
+	public $password; 
+
+	public function rules(){
+		return [
+			['username', 'string', 'min' => 2, 'max' => 255], 
+			['username', 'required'], 
+			['username', 'trim'], 
+			['username', 'unique', 'targetClass' => User::className() ],
+
+			['email', 'trim'], 
+			['email', 'required'], 
+			['email', 'email'],
+			['email', 'string', 'min' => 2, 'max' => 255], 
+			['email', 'unique', 'targetClass' => User::className() ],
+
+			['password', 'required'], 
+			['password', 'string', 'min' => 2, 'max' => 255]
+
+		]; 
+	}
+
+	public function save(){
+		
+		$user = new User(); 
+
+		if( $this->validate() ){
+
+			$user->username             = $this->username; 
+			$user->auth_key             = Yii::$app->security->generateRandomString(); 
+			$user->password_hash        = Yii::$app->security->generatePasswordHash( $this->password ); 
+			$user->email                = $this->email; 
+			$user->created_at           = $time = time(); 
+			$user->updated_at           = $time; 
+
+			if( $user->save() ){
+
+				//Объекта паттерна Data Transfer Object
+				$event = new UserRegisterEvent(); 
+
+				$event->user = $user; 
+			    $event->subject = 'New user registered'; 
+
+				//Вызов события
+				$user->userRegistered($event); 
+
+				/*
+				Yii::$app->emailService->notifyUser($user, 'Welcome'); 
+				Yii::$app->emailService->notifyAdmins('User registered'); */
+				/*Yii::$app->smsService->notifyUser($user); 
+				Yii::$app->smsService->notifyAdmins('User registered'); 
+				Yii::$app->postService->sendGift($user); 
+				other actions
+				other actions
+				other actions
+				*/
+		
+				return $user; 
+			} 
+
+		}
+
+		return false; 
+	}
+}
+```
