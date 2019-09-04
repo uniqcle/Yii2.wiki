@@ -313,3 +313,204 @@ class SignupForm extends Model
 	}
 }
 ```
+В модели ```frontend\models\User.php``` в методе ```init()``` подключаем обработчики к событию. 
+```php
+namespace frontend\models;
+
+use Yii;
+use yii\web\IdentityInterface; 
+use common\components\UserNotificationInterface; 
+
+class User extends \yii\db\ActiveRecord implements IdentityInterface
+{
+
+    //НАЗЫВАЕМ СОБЫТИЕ. Константа с названием события
+    const USER_REGISTERED = 'user_registered'; 
+
+
+    public function init(){
+        //Навешиваем обработчик на событие. 1 парам - объект, 2 парам. - метод
+        $this->on(self::USER_REGISTERED, [Yii::$app->emailService, 'notifyAdmins']);
+        $this->on(self::USER_REGISTERED, [Yii::$app->emailService, 'notifyUser']);
+
+        parent::init(); 
+    }
+
+    
+    public function userRegistered($event){
+          //ВЫЗОВ СОБЫТИЯ
+         $this->trigger(USER::USER_REGISTERED, $event); 
+    }
+
+
+
+    public static function tableName()
+    {
+        return 'user';
+    }
+
+
+    public function rules()
+    {
+        return [
+            [['username', 'auth_key', 'password_hash', 'email', 'created_at', 'updated_at'], 'required'],
+            [['status', 'created_at', 'updated_at'], 'integer'],
+            [['username', 'password_hash', 'password_reset_token', 'email'], 'string', 'max' => 255],
+            [['auth_key'], 'string', 'max' => 32],
+            [['username'], 'unique'],
+            [['email'], 'unique'],
+            [['password_reset_token'], 'unique'],
+        ];
+    }
+
+
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'username' => 'Username',
+            'auth_key' => 'Auth Key',
+            'password_hash' => 'Password Hash',
+            'password_reset_token' => 'Password Reset Token',
+            'email' => 'Email',
+            'status' => 'Status',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
+    }
+
+    public function getUserByUsername($username){
+        return self::find()->where(['username' => $username ])->one(); 
+    }
+
+    public function validatePassword($password){
+        return Yii::$app->security->validatePassword($password, $this->password_hash); 
+    }
+
+    //IDENTITY INTERFACE
+    public static function findIdentity($id)
+    {
+        return static::findOne($id);
+    }
+
+    public static function findIdentityByAccessToken($token, $type = null)
+    {
+        return static::findOne(['access_token' => $token]);
+    }
+
+    public function getId()
+    {
+        return $this->id;
+    }
+
+
+    public function getAuthKey()
+    {
+        return $this->auth_key;
+    }
+
+
+    public function validateAuthKey($authKey)
+    {
+        return $this->getAuthKey() === $authKey;
+    }
+}
+```
+Класс компонента ```common\components\EmailService.php```
+```php
+namespace common\components; 
+
+use Yii; 
+//Чтобы использовать этот класс как компонент приложения, нужно расширить от Component
+use yii\base\Component; 
+use common\components\UserNotificationInterface; 
+
+class EmailService extends Component 
+{	
+	public function notifyUser(UserNotificationInterface $event){
+
+		Yii::$app->mailer->compose() 
+			->setFrom( 'uniqcle@yandex.ru' ) 
+			->setTo( $event->getEmail() )  
+			->setSubject( $event->getSubject() )  
+			->setTextBody('Новый клиент') //  Закомментировать, если передаем в View
+			/*->setHtmlBody('Текст...')*/
+			->send();
+	}
+
+
+	public function notifyAdmins(UserNotificationInterface $event){
+		Yii::$app->mailer->compose() 
+			->setFrom( 'uniqcle@yandex.ru' ) 
+			->setTo( 'uniqcle@yandex.ru' )  
+			->setSubject( $event->getSubject() )  
+			->setTextBody('Новый клиент') //  Закомментировать, если передаем в View
+			/*->setHtmlBody('Текст...')*/
+			->send();
+	}
+}
+```
+Класс ```frontend\models\events\UserRegisterEvent.php```, в кот. будет передаваться данные для события 
+```php
+namespace frontend\models\events; 
+
+use yii\base\Event; 
+use frontend\models\User; 
+use common\components\UserNotificationInterface; 
+
+class UserRegisterEvent extends Event implements UserNotificationInterface
+{
+	public $user; 
+	public $subject; 
+
+	public function getUser(){
+		return $this->user; 
+	}
+
+	public function getEmail(){
+		return $this->user->email; 
+	}
+
+	public function getSubject(){
+		return $this->subject; 
+	}
+}
+```
+Интерфейс ```common\components\UserNotificationInterface.php``` необходим для контроля типов и какие методы должен реализовывать переходный класс ```UserRegisterEvent```
+```php
+namespace common\components; 
+
+interface UserNotificationInterface 
+{
+	public function getEmail(); 
+	public function getSubject(); 
+}
+```
+Проверить настройки в подключении компонентов ```common\config\main.php```
+```php
+...
+    'components' => [
+        'cache' => [
+            'class' => 'yii\caching\FileCache',
+        ],
+        /// Компонент почты
+        'mailer' => [
+                    'class' => 'yii\swiftmailer\Mailer',
+                    'viewPath' => '@common/mail',
+                    'transport' => [
+                        'class' => 'Swift_SmtpTransport',
+                        'host' => 'smtp.yandex.ru',
+                        'username' => 'uniqcle@yandex.ru', //
+                        'password' => '2207kirill',
+                        'port' => '465',
+                        'encryption' => 'ssl', // у яндекса SSL
+                    ],
+         
+                    'useFileTransport' => false, // будем отправлять реальные сообщения, а не в файл
+                ],
+        // Подключаем компонент сервиса
+        'emailService' => [
+            'class' => 'common\components\EmailService'
+        ],
+    ],
+```
