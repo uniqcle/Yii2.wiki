@@ -189,3 +189,4 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     }
     ...
 ```
+### Service as Component
