@@ -1,3 +1,6 @@
+* [Not optimal](https://github.com/uniqcle/Yii2/wiki/Behaviors#not-optimal)
+* [Optimal](https://github.com/uniqcle/Yii2/wiki/Behaviors#optimal)
+
 ### Not optimal
 ```php
 namespace frontend\controllers\lib;
