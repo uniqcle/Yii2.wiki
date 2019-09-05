@@ -7,8 +7,7 @@ use frontend\models\lib\Author;
 
 class AuthorController extends \yii\web\Controller
 {
-    
-    //ПРОСМОТР
+
     public function actionIndex()
     {
         //1. СПОСОБ
@@ -21,7 +20,6 @@ class AuthorController extends \yii\web\Controller
     }
 
 
-    //СОЗДАНИЕ НОВОГО АВТОРА
     public function actionCreate()
     {
         //2. СПОСОБ
