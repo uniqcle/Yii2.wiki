@@ -41,7 +41,6 @@ class AuthorController extends \yii\web\Controller
 ```
 ### Optimal
 
-**Поведение**
 1. Описать класс поведения
 2. Подключить поведение к компоненту
 
