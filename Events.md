@@ -288,7 +288,7 @@ class SignupForm extends Model
 				$event = new UserRegisterEvent(); 
 
 				$event->user = $user; 
-			    $event->subject = 'New user registered'; 
+			        $event->subject = 'New user registered'; 
 
 				//Вызов события
 				$user->userRegistered($event); 
