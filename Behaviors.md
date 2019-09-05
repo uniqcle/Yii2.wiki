@@ -53,15 +53,21 @@ namespace frontend\controllers\behaviors;
 use Yii; 
 use yii\base\Behavior; 
 use yii\web\Controller; 
+use frontend\models\User; 
 
 //Все классы поведения должны быть расширены от базового класса
 //Описываем класс поведения
 class AccessBehavior extends Behavior 
 {
+	//Определяем события в поведении
 	public function events(){
-		//Вернет массив, в кот. события, а также их обработчики
+		
 		return [
-			Controller::EVENT_BEFORE_ACTION => 'checkAccess'
+			// Навешиваем обработчики на событие, как в методе init()
+			// Вернет массив, в кот. события, а также их обработчики
+			Controller::EVENT_BEFORE_ACTION => 'checkAccess',
+			User::USER_REGISTERED           => 'registerUser' // А саму константу с названием события в модели
+			// а вызов $user->trigger(USER::USER_REGISTERED); в контроллере 
 		]; 
 	}
 
@@ -71,6 +77,10 @@ class AccessBehavior extends Behavior
         if( Yii::$app->user->isGuest ){
             return Yii::$app->controller->redirect(['user/login']);  
         }
+    }
+
+    public function registerUser(){
+    	echo 'Отправка писем'; 
     }
 
 }
