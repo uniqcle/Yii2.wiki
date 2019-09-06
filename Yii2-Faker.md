@@ -1,4 +1,6 @@
 ``` https://github.com/yiisoft/yii2-faker ```
+
+Методы ``` https://github.com/fzaninotto/Faker ``` 
 ### Installation
 При установленном Composer в папке проекта запускаем
 
