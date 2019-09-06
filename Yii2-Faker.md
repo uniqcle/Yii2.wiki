@@ -5,17 +5,17 @@
 ``` composer require --prefer-dist yiisoft/yii2-faker ```
 
 ### Usage
-#### # 1 Insert Rows In DB
-Если небольшое количество строк
 ```php
 namespace frontend\controllers; 
 
+use Yii; 
 use yii\base\Controller; 
 use Faker\Factory; 
 use frontend\models\News; 
 
 class FakeController extends Controller 
 {
+	//Если небольшое количество строк необходимо вставить
 	public function actionGenerate(){
 
 		for($i = 0; $i < 10; $i++){
@@ -32,7 +32,31 @@ class FakeController extends Controller
 
  			$newsItem->save();
  		}
- 
-	}
+ 	}
+
+ 	//Если необходимо вставить большое кол-во данных
+ 	public function actionGenerate2(){
+
+ 		$faker = Factory::create(); 
+
+ 		for($j = 0; $j < 10; $j++){
+
+ 			
+ 			$news = []; 
+
+	 			for($i = 0; $i < 10; $i++){
+
+	 				$news[] = [
+	 					$faker->text(35), 
+	 					$faker->text( rand(1000, 2000) ), 
+	 					rand(0, 1) 
+	 				]; 
+	 			}
+
+ 		    Yii::$app->db->createCommand()->batchInsert( News::tableName(), ['title', 'content', 'status'], $news )->execute(); 
+
+ 		unset($news); 	
+ 		}
+ 	}
 }
 ```
