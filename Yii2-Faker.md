@@ -5,7 +5,8 @@
 ``` composer require --prefer-dist yiisoft/yii2-faker ```
 
 ### Usage
-#### Insert Rows In DB
+#### # 1 Insert Rows In DB
+Если небольшое количество строк
 ```php
 namespace frontend\controllers; 
 
