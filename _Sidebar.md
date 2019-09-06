@@ -38,3 +38,4 @@
   - [DatePicker Widget](https://github.com/uniqcle/Yii2/wiki/DatePicker-Widget-for-Yii2)
   - [JUI Extension for Yii2](https://www.yiiframework.com/extension/yiisoft/yii2-jui#installation)
   - [Yii2 Highcharts Widget](https://github.com/miloschuman/yii2-highcharts)
+  - [Yii2 Faker](https://github.com/uniqcle/Yii2/wiki/Yii2-Faker)
