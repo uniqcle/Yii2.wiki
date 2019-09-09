@@ -15,3 +15,44 @@ sudo service sphinxsearch start                        //Запускаем пр
 
 * Открываем папку ```/etc/sphinxsearch``` в ней ```sphinx.conf```
 * Сохраняем старый под другим именем ```mv sphinx.conf sphinx_old.conf```
+* Создаем новый ```nano sphinx.conf```
+```php
+source news_content
+{
+  type          = mysql
+  sql_host      = localhost
+  sql_user      = yii2user
+  sql_pass      = 111111
+  sql_db        = yii2advanced
+  sql_port      = 3306
+  sql_query     = \
+  SELECT id, content \
+  FROM news
+  #sql_query     = \
+  #SELECT id, content, status, content as content_attribute \
+  #FROM news
+  #sql_attr_uint = status
+  #sql_attr_string = content_attribute
+}
+index idx_news_content
+{
+  source            = news_content
+  path              = /var/lib/sphinxsearch/data/test1
+  docinfo           = extern
+  charset_type      = sbcs
+}
+searchd
+{
+  listen            = localhost:9306:mysql41
+  log               = /var/log/sphinxsearch/searchd.log
+  query_log         = /var/log/sphinxsearch/query.log
+  read_timeout      = 5
+  max_children      = 30
+  pid_file          = /var/run/sphinxsearch/searchd.pid
+  max_matches       = 1000
+  seamless_rotate   = 1
+  preopen_indexes   = 1
+  unlink_old        = 1
+  binlog_path       = /var/lib/sphinxsearch/data
+}
+```
