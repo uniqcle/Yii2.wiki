@@ -22,7 +22,8 @@
 
 Добавляем индекс на то поле, по которому будет выполняться поиск. 
 
-Миграция: ```console\migrations\m190909_062542_create_index_fulltext_content.php```
+Миграция ```console\migrations\m190909_062542_create_index_fulltext_content.php```
+> Может занять некоторое время, если БД большая. К тому же на диске тратится место
 ```php
 use yii\db\Migration;
 
