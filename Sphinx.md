@@ -1,7 +1,7 @@
 Sphinx решает проблемы производительности
-* Installing & Configuring Server
-* Configuring Yii2
-* Developing
+* [Installing & Configuring Server](https://github.com/uniqcle/Yii2/wiki/Sphinx#installing--configuring-server)
+* [Configuring Yii2](https://github.com/uniqcle/Yii2/wiki/Sphinx#configuring-yii2)
+* [Developing](https://github.com/uniqcle/Yii2/wiki/Sphinx#developing)
 
 ### Installing & Configuring Server
 
