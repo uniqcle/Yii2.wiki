@@ -56,3 +56,4 @@ searchd
   binlog_path       = /var/lib/sphinxsearch/data
 }
 ```
+* Останавливаем процесс Sphinx перед процедурой создания индекса ```sudo service sphinxsearch stop```
