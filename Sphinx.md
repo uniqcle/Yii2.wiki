@@ -63,3 +63,5 @@ searchd
 
 ```sudo indexer --all```
 > Возможно будут возникать Warnings, лучше обновиться до 3-й версии Sphinx'a
+
+* Запускаем процесс ```sudo service sphinxsearch start ```
