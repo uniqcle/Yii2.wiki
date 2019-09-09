@@ -70,3 +70,5 @@ searchd
 
 ### Configuring Yii2
 ```https://github.com/yiisoft/yii2-sphinx```
+
+В папке с проектом запускаем ```composer require --prefer-dist yiisoft/yii2-sphinx```
