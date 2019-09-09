@@ -7,4 +7,8 @@ Sphinx решает проблемы производительности
 
 ```php
 sudo add-apt-repository ppa:builds/sphinxsearch-rel22  //Добавляем репозиторий
+sudo apt-get update                                    //Выполняем обновление
+sudo apt-get install sphinxsearch                      //Установка
+sudo service sphinxsearch start                        //Запускаем процесс
 ```
+Она запускает индексы, но для того, чтобы сфинкс знал какие индексы создавать необходимо сконфигурировать
