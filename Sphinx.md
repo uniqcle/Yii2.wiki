@@ -16,7 +16,7 @@ sudo service sphinxsearch start                        //Запускаем пр
 * Открываем папку ```/etc/sphinxsearch``` в ней ```sphinx.conf```
 * Сохраняем старый под другим именем ```mv sphinx.conf sphinx_old.conf```
 * Создаем новый ```nano sphinx.conf```
-```php
+```
 source news_content
 {
   type          = mysql
