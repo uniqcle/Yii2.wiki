@@ -59,4 +59,6 @@ searchd
 * Останавливаем процесс Sphinx перед процедурой создания индекса 
 
 ```sudo service sphinxsearch stop```
-* Запускаем индекс ```sudo indexer --all```
+* Запускаем индекс 
+
+```sudo indexer --all```
