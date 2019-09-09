@@ -13,4 +13,5 @@ sudo service sphinxsearch start                        //Запускаем пр
 ```
 Она запускает индексы, но для того, чтобы сфинкс знал какие индексы создавать необходимо сконфигурировать
 
-Открываем папку ```/etc/sphinxsearch``` в ней ```sphinx.conf```
+* Открываем папку ```/etc/sphinxsearch``` в ней ```sphinx.conf```
+* Сохраняем старый под другим именем ```mv sphinx.conf sphinx_old.conf```
