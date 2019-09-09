@@ -12,3 +12,5 @@ sudo apt-get install sphinxsearch                      //Установка
 sudo service sphinxsearch start                        //Запускаем процесс
 ```
 Она запускает индексы, но для того, чтобы сфинкс знал какие индексы создавать необходимо сконфигурировать
+
+Открываем папку ```/etc/sphinxsearch``` в ней ```sphinx.conf```
