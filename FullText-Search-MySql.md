@@ -24,4 +24,21 @@
 
 Миграция: ```console\migrations\m190909_062542_create_index_fulltext_content.php```
 ```php
+use yii\db\Migration;
+
+class m190909_062542_create_index_fulltext_content extends Migration
+{
+
+    public function safeUp()
+    {
+        $this->execute("ALTER TABLE news ADD FULLTEXT INDEX idx_content (content)"); 
+        //$this->execute("ALTER TABLE news ADD FULLTEXT INDEX idx_title (title)"); 
+    }
+
+    public function safeDown()
+    {
+        $this->dropIndex('idx_content', 'news'); 
+        //$this->dropIndex('idx_title', 'news');
+    }
+}
 ```
