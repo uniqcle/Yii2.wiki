@@ -69,3 +69,4 @@ searchd
 ```sudo service sphinxsearch start ```
 
 ### Configuring Yii2
+```https://github.com/yiisoft/yii2-sphinx```
