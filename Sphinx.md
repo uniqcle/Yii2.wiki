@@ -67,3 +67,5 @@ searchd
 * Запускаем процесс 
 
 ```sudo service sphinxsearch start ```
+
+### Configuring Yii2
