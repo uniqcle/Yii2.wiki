@@ -21,3 +21,7 @@
 ### FullText Search
 
 Добавляем индекс на то поле, по которому будет выполняться поиск. 
+
+Миграция: ```console\migrations\m190909_062542_create_index_fulltext_content.php```
+```php
+```
