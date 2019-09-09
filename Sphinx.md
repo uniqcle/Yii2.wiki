@@ -71,4 +71,23 @@ searchd
 ### Configuring Yii2
 ```https://github.com/yiisoft/yii2-sphinx```
 
+1. Устанавливаем
+
 В папке с проектом запускаем ```composer require --prefer-dist yiisoft/yii2-sphinx```
+
+2. Настраиваем
+
+Подключаем проект к программе Sphinx
+
+```frontend/config/main-local.php```
+```php
+'components' => [
+     'sphinx' => [
+        'class' => 'yii\sphinx\Connection',
+        'dsn' => 'mysql:host=127.0.0.1;port=9306;dbname=yii2advanced',
+        'username' => 'yii2user',
+        'password' => '111111',
+    ],
+    ...
+],
+```
