@@ -44,3 +44,34 @@ defined('YII_ENV') or define('YII_ENV', 'prod');
     $config['modules']['debug']['allowedIPs'] = ['*'];
 }*/
 ```
+### Yii2
+```php
+namespace frontend\models\lib;
+
+use Yii;
+
+class Author extends \yii\db\ActiveRecord
+{
+
+    public static function tableName()
+    {
+        return 'authors';
+    }
+
+    public function rules()
+    {
+        return [
+            [['name'], 'string', 'max' => 11],
+            [['last_name'], 'string', 'max' => 256]
+        ];
+    }
+
+    public function beforeValidate(){
+
+        $this->name = strip_tags($this->name);  //Удаляем html-теги из строки
+        return parent::beforeValidate(); 
+    }
+
+...
+}
+```
