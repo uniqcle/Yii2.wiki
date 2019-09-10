@@ -4,3 +4,5 @@
 ```https://httpd.apache.org/docs/2.4/mod/core.html#servertokens```
 
 Устанавливаем ```ServerTokens Prod``` в ```etc/apache2/apache2.conf```
+
+Перезагружаем apache
