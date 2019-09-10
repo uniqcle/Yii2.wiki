@@ -7,3 +7,5 @@
 Устанавливаем ```ServerTokens Prod``` в ```etc/apache2/apache2.conf```
 
 Перезагружаем apache
+
+### Debug
