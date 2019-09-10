@@ -85,7 +85,7 @@ class Author extends \yii\db\ActiveRecord
         ],
 ...
 ```
-В каждой форме добавляем 
+Если форма не через ActiveForm, то в каждой форме добавляем 
 ```php
  <input id="form-token" type="hidden" name="<?=Yii::$app->request->csrfParam?>" value="<?=Yii::$app->request->csrfToken ?>"/>
 ```
