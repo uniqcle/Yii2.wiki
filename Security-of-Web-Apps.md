@@ -89,6 +89,11 @@ class Author extends \yii\db\ActiveRecord
 ```php
  <input id="form-token" type="hidden" name="<?=Yii::$app->request->csrfParam?>" value="<?=Yii::$app->request->csrfToken ?>"/>
 ```
+или так
+```php
+<?php echo Html :: hiddenInput(\Yii::$app->getRequest()->csrfParam, \Yii::$app->getRequest()->getCsrfToken(), []); ?>
+```
+
 Example
 ```php
 use yii\helpers\Html; 
