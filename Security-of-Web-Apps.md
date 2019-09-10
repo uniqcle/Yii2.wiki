@@ -75,3 +75,17 @@ class Author extends \yii\db\ActiveRecord
 ...
 }
 ```
+### CSRF 
+Включаем CSRF-валидацию
+```php
+ 'components' => [
+        'request' => [
+            'csrfParam' => '_csrf-frontend',
+            'enableCsrfValidation' => true,
+        ],
+...
+```
+В каждой форме добавляем 
+```php
+ <input id="form-token" type="hidden" name="<?=Yii::$app->request->csrfParam?>" value="<?=Yii::$app->request->csrfToken ?>"/>
+```
