@@ -39,7 +39,7 @@ cd common/config/main-local.php
 composer global require "fxp/composer-asset-plugin:^1.3.1"   # Устанавливаем плагин. В последних версиях вроде можно не ставить
 cd /var/www/project                                          # Переходим в папку с проектом
 rm -rf *                                                     # Удаляем backend, frontend Они были созданы на время настройки проекта
-composer create-project --prefer-dist yiisoft/yii2-app-advanced . # Ставим в текущую папку
+composer create-project --prefer-dist --stability=dev yiisoft/yii2-app-advanced . # Ставим в текущую папку
 php init                                                     # Запускаем инициализацию приложения
 # в main-local.php меняем доступы к БД
 cd common/config 
