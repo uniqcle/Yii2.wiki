@@ -7,7 +7,7 @@ nginx -t                         # Проверяем
 ln –s /etc/nginx/sites-available/social.net  /etc/nginx/sites-enabled/social.net
 service nginx restart            # Далее необходимо перезагрузить вебсервер
 ```
-
+[Official Config](https://www.yiiframework.com/doc/guide/1.1/ru/quickstart.apache-nginx-config#nginx)
 ```php
 # frontend
 server {
