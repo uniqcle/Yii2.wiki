@@ -1,7 +1,7 @@
 > Не забываем установить пакет ```sudo apt-get install php7.0-fpm```
 
 ```php
-cd  /etc/nginx/sites-available/  # Переходим к конфигурационным файлам, где nginx их хранит.
+cd  /etc/nginx/sites-available/  # Переходим к конфигурационным файлам
 nano social.net                  # Создаем конфигурационный файл
 nginx -t                         # Проверяем
 ln –s /etc/nginx/sites-available/social.net  /etc/nginx/sites-enabled/social.net
