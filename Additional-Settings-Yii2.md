@@ -72,3 +72,19 @@ RewriteEngine on
         ],
 ...
 ```
+#### Включаем Debug
+Включаем Debug в ```frontend\config\main-local.php```
+```php
+...
+if (!YII_ENV_TEST) {
+    ...
+    $config['modules']['debug']['allowedIPs'] = ['*'];
+}
+...
+```
+Проверить ```frontend\web\index.php```
+```php
+defined('YII_DEBUG') or define('YII_DEBUG', true);
+defined('YII_ENV') or define('YII_ENV', 'dev');
+...
+```
