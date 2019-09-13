@@ -83,6 +83,7 @@ RewriteEngine on
         'class' => 'yii\debug\Module',
          'allowedIPs' => ['*', '::1'],  # Включаем все IP
     ];
+```
 или так
 ```php
 ...
