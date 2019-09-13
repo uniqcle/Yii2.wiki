@@ -46,18 +46,7 @@ return [
 ```
 Теперь фреймворк не будет копировать ресурсы в web/assets, а будет создавать символические ссылки. Это немного сэкономит место, а также позволит после обновления композером расширений в папке vendors, не удалять папки в assets, чтобы все русурсы обновились. Чтобы файл в assets обновился, его надо пересоздать, то есть удалить старый, а при открытии сайта в браузере, фреймворк сам скопирует туда обновлённые файлы.
 
-#### Apache Config ####
 
-В папке ```frontend/web``` создаем файл ```.htaccess```, чтобы все запросы шли на index.php
-```php
-RewriteEngine on
-
-    # Если запрашиваемая в URL директория или файл существуют обращаемся к ним напрямую
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    # Если нет - перенаправляем запрос на index.php
-    RewriteRule . index.php
-```
 
 #### Включение Seo url ####
 
@@ -72,8 +61,29 @@ RewriteEngine on
         ],
 ...
 ```
-#### Включаем Debug
-Включаем Debug в ```frontend\config\main-local.php```
+#### Apache Config ####
+
+В папке ```frontend/web``` создаем файл ```.htaccess```, чтобы все запросы шли на index.php
+```php
+RewriteEngine on
+
+    # Если запрашиваемая в URL директория или файл существуют обращаемся к ним напрямую
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # Если нет - перенаправляем запрос на index.php
+    RewriteRule . index.php
+```
+
+#### Включаем Debug и Gii
+
+Включаем модуль отладчика на время разработки ```frontend/config/main-local.php```
+```php
+ $config['bootstrap'][] = 'debug';
+    $config['modules']['debug'] = [
+        'class' => 'yii\debug\Module',
+         'allowedIPs' => ['*', '::1'],  # Включаем все IP
+    ];
+или так
 ```php
 ...
 if (!YII_ENV_TEST) {
