@@ -48,15 +48,5 @@ php yii migrate                                              # Запускае�
 
 # Все! Проверяем yii2frontend.com и yii2backend.com
 ```
-###  Extension Yii2 Debug
-
-(по уомлч. уже установлено в yii2)
-
-Включаем модуль отладчика на время разработки ```frontend/config/main-local.php```
-```php
- $config['bootstrap'][] = 'debug';
-    $config['modules']['debug'] = [
-        'class' => 'yii\debug\Module',
-         'allowedIPs' => ['*', '::1'],  # Включаем все IP
-    ];
-```
+ 
+ 
