@@ -12,7 +12,7 @@ service nginx restart            # Далее необходимо переза�
 # frontend
 server {
     set $host_path "/var/www/social.net";
-    access_log  /www/mysite/log/access.log  main;
+    # access_log  /www/mysite/log/access.log  main;
 
     server_name  social.net;
     root   $host_path/frontend/web;
