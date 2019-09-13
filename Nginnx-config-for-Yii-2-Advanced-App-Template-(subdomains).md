@@ -61,3 +61,4 @@ server {
     }
 }
 ```
+> Не забываем в ```c:\Windows\System32\drivers\etc\hosts``` прописать адрес хоста
