@@ -13,7 +13,8 @@ sudo apt-get install php7.2-mbstring
 sudo service apache2 reload                     # Можно перезагрузить apache 
 ```
 
-### Создаем БД (если еще не создана)
+### Creating DB
+(если еще не создана)
 ```php 
 select user, host from mysql.user;
 
