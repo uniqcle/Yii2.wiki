@@ -1,4 +1,4 @@
-* Web Environment
+* **Web Environment**
   - [Vagrant](https://github.com/uniqcle/Yii2/wiki/Vagrant)
   - [Docker Yii2](https://github.com/uniqcle/Yii2/wiki/Docker-Yii2)
   - [Nginnx Config](https://github.com/uniqcle/Yii2/wiki/Nginnx-config-for-Yii-2)
@@ -6,7 +6,7 @@
   - [Installation Yii2](https://github.com/uniqcle/Yii2/wiki/Installation-Yii2)
   - [Additional Settings Yii2](https://github.com/uniqcle/Yii2/wiki/Additional-Settings-Yii2)
   - [Errors](https://github.com/uniqcle/Yii2/wiki/Errors)
-* Developing
+* **Developing**
   - [First Apps](https://github.com/uniqcle/Yii2/wiki/First-Apps)
   - [Props/Components](https://github.com/uniqcle/Yii2/wiki/Properties-and-Components-App)
   - [Mail Component](https://github.com/uniqcle/Yii2/wiki/Mail-Component)
@@ -34,11 +34,11 @@
   - [Sphinx](https://github.com/uniqcle/Yii2/wiki/Sphinx)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
   - [Security of Web Apps](https://github.com/uniqcle/Yii2/wiki/Security-of-Web-Apps)
-* Tasks
+* **Tasks**
   - [Отправка писем по БД подписчиков](https://github.com/uniqcle/Yii2/wiki/%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0-%D0%BF%D0%B8%D1%81%D0%B5%D0%BC-%D0%BF%D0%BE-%D0%91%D0%94-%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D1%87%D0%B8%D0%BA%D0%BE%D0%B2)
   - [Рассылка ведомостей о зарплате](https://github.com/uniqcle/Yii2/wiki/%D0%A0%D0%B0%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0-%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9-%D0%BE-%D0%B7%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B5)
   - [Заказ Окна с сайта](https://github.com/uniqcle/Yii2/wiki/%D0%97%D0%B0%D0%BA%D0%B0%D0%B7-%D0%BE%D0%BA%D0%BD%D0%B0-%D1%81-%D1%81%D0%B0%D0%B9%D1%82%D0%B0)
-* Widgets & Components
+* **Widgets & Components**
   - [DatePicker Widget](https://github.com/uniqcle/Yii2/wiki/DatePicker-Widget-for-Yii2)
   - [JUI Extension for Yii2](https://www.yiiframework.com/extension/yiisoft/yii2-jui#installation)
   - [Yii2 Highcharts Widget](https://github.com/miloschuman/yii2-highcharts)
