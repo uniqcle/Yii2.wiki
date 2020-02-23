@@ -1,4 +1,4 @@
-* Env/Install/Settings
+* WebEnvironment
   - [Vagrant](https://github.com/uniqcle/Yii2/wiki/Vagrant)
   - [Docker Yii2](https://github.com/uniqcle/Yii2/wiki/Docker-Yii2)
   - [Nginnx Config](https://github.com/uniqcle/Yii2/wiki/Nginnx-config-for-Yii-2)
