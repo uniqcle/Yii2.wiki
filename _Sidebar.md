@@ -31,7 +31,6 @@
   - [Behaviors](https://github.com/uniqcle/Yii2/wiki/Behaviors)
   - [Simple Search MySql](https://github.com/uniqcle/Yii2/wiki/Simple-Search-MySql)
   - [FullText Search MySql](https://github.com/uniqcle/Yii2/wiki/FullText-Search-MySql)
-  - [Sphinx](https://github.com/uniqcle/Yii2/wiki/Sphinx)
   - [Redis и Yii2](https://github.com/uniqcle/Yii2/wiki/Redis-%D0%B8-Yii2)
   - [Security of Web Apps](https://github.com/uniqcle/Yii2/wiki/Security-of-Web-Apps)
 * **Tasks**
